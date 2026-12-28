@@ -58,7 +58,7 @@ const PricingSection = () => {
             Transparent plans.
           </h2>
           <p className="mx-auto max-w-2xl text-[color:var(--mid)]">
-            The Safety Agent remains mandatory across all tiers. Plans affect privacy and governance capabilities.
+            The Safety Agent remains mandatory across all tiers. Plans differ in transaction limits, support, and reporting.
             Choose the right fit for your needs — individual or business.
           </p>
         </div>
