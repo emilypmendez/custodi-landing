@@ -1,56 +1,46 @@
 import { Button } from "@/app/components/ui/button";
 
+// Mirrors custodi-app: prices in src/design/tokens.ts, features in
+// src/features/billing/TierComparison.tsx, send fee in sidecar/fees.py.
+const SEND_FEE = "4.99% + $0.50 fee per send";
+
 const plans = [
   {
     name: "FREE",
     price: "$0",
-    fees: ["2.99% processing fee per transaction"],
+    fees: [SEND_FEE],
     features: [
-      "Safety Agent enforcement",
-      "Public transfers",
-      "Explainable verdicts",
-      "Single wallet",
+      "Basic deposit/withdrawal",
+      "3 transactions/day",
+      "Community support",
+      "Basic safety checks",
     ],
     highlighted: false,
   },
   {
-    name: "PROFESSIONAL",
-    price: "$995/year",
-    fees: [
-      "2.99% processing fee per transaction",
-      "$600/year maintenance for software updates",
-    ],
+    name: "PRO",
+    price: "$19.99/month",
+    fees: [SEND_FEE],
     features: [
-      "Private transfers via Unlink",
-      "Import contacts",
-      "Trusted contacts list",
-      "Transaction history & verdict log",
-      "Custom alerts",
-      "Spending insights",
-      "Priority updates",
-      "Priority support",
-      "Multi-wallet support",
+      "Unlimited deposits/withdrawals",
+      "Unlimited transactions",
+      "Priority email support",
+      "Advanced safety analytics",
+      "Behavioral learning enabled",
     ],
     highlighted: true,
   },
   {
-    name: "ENTERPRISE",
-    price: "$2,500/seat/year",
-    fees: [
-      "2.99% processing fee per transaction",
-      "$600/year maintenance for software updates",
-    ],
+    name: "BUSINESS",
+    price: "$49.99/seat/month",
+    fees: [SEND_FEE],
     features: [
-      "Multi-sig approvals",
-      "Admin-level risk thresholds",
-      "Compliance-ready audit exports",
-      "Team governance controls",
-      "Role-based access",
-      "SSO / SAML login (coming soon)",
-      "Shared contacts directory (coming soon)",
-      "Dedicated account manager & SLA (coming soon)",
-      "Custom onboarding (coming soon)",
-      "Managed recovery (coming soon)",
+      "Everything in Pro",
+      "Custom transaction limits",
+      "Dedicated support",
+      "API access",
+      "Advanced reporting & analytics",
+      "Webhook integrations",
     ],
     highlighted: false,
   },
@@ -68,7 +58,7 @@ const PricingSection = () => {
             Transparent plans.
           </h2>
           <p className="mx-auto max-w-2xl text-[color:var(--mid)]">
-            The Safety Agent remains mandatory across all tiers. Plans affect privacy and governance capabilities.
+            The Safety Agent remains mandatory across all tiers. Plans differ in transaction limits, support, and reporting.
             Choose the right fit for your needs — individual or business.
           </p>
         </div>
