@@ -17,8 +17,8 @@ const features = [
     icon: Lock,
     title: "Local-First Privacy",
     description:
-      "Your Personal Safety Agent runs entirely on your device. No remote scoring, no external API calls during evaluation, no data leaves your machine.",
-    tags: ["No remote scoring", "No network until cleared", "Runs on your machine"],
+      "Your Personal Safety Agent runs entirely on your device. No remote scoring and no external API calls during evaluation.",
+    tags: ["No remote scoring", "No telemetry", "Runs on your machine"],
     highlight: false,
   },
   {

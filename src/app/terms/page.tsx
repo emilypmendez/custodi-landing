@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { LEGAL_EMAIL } from "@/app/lib/contact";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions — Custodi",
@@ -287,8 +288,8 @@ export default function TermsPage() {
             </p>
             <HighlightBox>
               <p className="font-mono text-sm text-[color:var(--off-white)]">Custodi Legal</p>
-              <a href="mailto:legal@custodi.app" className="font-mono text-sm text-[color:var(--custodi-gold)] transition-colors hover:underline">
-                legal@custodi.app
+              <a href={`mailto:${LEGAL_EMAIL}`} className="font-mono text-sm text-[color:var(--custodi-gold)] transition-colors hover:underline">
+                {LEGAL_EMAIL}
               </a>
             </HighlightBox>
           </TermsSection>

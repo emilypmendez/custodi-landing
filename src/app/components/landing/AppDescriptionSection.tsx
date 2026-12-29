@@ -124,7 +124,7 @@ const AppDescriptionSection = () => {
                         <path d="M3 8l2 2 5-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                       </svg>
                     </div>
-                    <span className="text-xs text-[color:var(--mid)]">Zero data leaves your device</span>
+                    <span className="text-xs text-[color:var(--mid)]">Safety checks never leave your device</span>
                   </div>
                 </div>
               </div>

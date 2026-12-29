@@ -20,9 +20,9 @@ const securityFeatures = [
   },
   {
     icon: EyeOff,
-    title: "Zero Data Exfiltration",
+    title: "No Telemetry",
     description:
-      "No financial data ever leaves your machine. There are no telemetry calls, no remote logging, and no server-side storage of your account information.",
+      "The app has no telemetry or remote logging, and Custodi does not store your financial data on its servers. Data goes to outside services only for the features that need them.",
   },
   {
     icon: BookOpen,

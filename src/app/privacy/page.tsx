@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { PRIVACY_EMAIL } from "@/app/lib/contact";
 
 export const metadata: Metadata = {
   title: "Privacy Policy — Custodi",
@@ -63,7 +64,7 @@ export default function PrivacyPage() {
             — not just a promise.
           </p>
           <p className="mt-6 font-mono text-[11px] tracking-[0.15em] text-[color:var(--mid)]">
-            Last updated: April 5, 2026
+            Last updated: December 28, 2026
           </p>
         </div>
       </section>
@@ -77,9 +78,9 @@ export default function PrivacyPage() {
             <p>
               Custodi is a financial platform where safety is mandatory and baked into every layer,
               and privacy is preserved. Unlike traditional financial applications, Custodi&apos;s core
-              evaluation engine runs entirely on your device. Your transaction activity, behavioral
-              signals, and financial history are never transmitted to our servers — because our
-              architecture never needs them to be.
+              evaluation engine runs entirely on your device. Your transaction activity,
+              behavioral signals, and financial history are never transmitted to our servers. Some
+              features do send data to outside services, and this policy lists each one.
             </p>
             <p>
               This Privacy Policy describes the limited personal information we collect in order to
@@ -99,14 +100,15 @@ export default function PrivacyPage() {
             <HighlightBox>
               <strong className="text-[color:var(--off-white)]">This is an architectural guarantee, not a policy commitment.</strong>{" "}
               The system is designed so that evaluation cannot occur remotely. There are no API calls
-              to Custodi servers during transaction evaluation. Your financial activity does not leave
-              your device until you authorize a transaction and it is cleared for broadcast.
+              to Custodi servers during transaction evaluation. Other features, such as loading wallet
+              balances, sending transactions, and Private AI, do contact outside services. They are
+              listed in section 06.
             </HighlightBox>
             <BulletList items={[
-              "Transaction history and financial activity remain on your device",
+              "The app keeps its transaction records on your device, not on Custodi servers",
               "Behavioral signals and trust graph computations are evaluated locally",
               "ML model inference runs on-device — no cloud scoring",
-              "No telemetry, usage analytics, or financial metadata is transmitted",
+              "The desktop app sends no telemetry or usage analytics",
               "Private keys are stored exclusively in Tauri Stronghold on your local machine",
             ]} />
           </PolicySection>
@@ -121,8 +123,10 @@ export default function PrivacyPage() {
             <SubSection title="Early Access Waitlist">
               <p>
                 When you request early access via our waitlist form (hosted on Google Forms), we
-                collect your email address. This is used solely to notify you of product updates,
-                your access status, and Custodi release announcements. We do not sell, rent, or
+                collect your name and email address, your phone number if you give it, and your
+                answers to survey questions about how you send money, your experience with crypto,
+                and beta testing. We use this to choose beta testers, plan the product, and contact
+                you about your access, product updates, and Custodi releases. We do not sell, rent, or
                 share waitlist data with third parties for marketing purposes.
               </p>
             </SubSection>
@@ -136,16 +140,44 @@ export default function PrivacyPage() {
                 access to your full card number, CVV, or bank account details.
               </p>
               <p>
-                We receive only a Stripe customer ID, subscription tier, and subscription status —
+                When you subscribe, your name and email address are sent to Stripe to create your
+                customer record. We receive a Stripe customer ID, subscription tier, and subscription status —
                 the minimum required to manage your account and enforce access to paid features.
               </p>
             </SubSection>
 
             <SubSection title="Account Data">
               <p>
-                If you create a Custodi account, we store your email address and encrypted account
-                credentials necessary for authentication. We do not link your account identity to
-                any on-chain wallet addresses or transaction history.
+                When you create an account in the desktop app, your name, email address, and a hash of
+                your password are saved in the app&apos;s database on your device. They are not stored
+                on Custodi servers.
+              </p>
+            </SubSection>
+
+            <SubSection title="Private AI">
+              <p>
+                Private AI is optional. When you ask a question, the documents you select, your
+                question, and the recent conversation are sent from your device to an AI model on
+                NEAR AI Cloud. The model runs inside a hardware-secured environment, and Custodi
+                verifies that environment before sending anything. If the check fails, nothing is
+                sent.
+              </p>
+              <p>
+                Custodi does not save your documents, questions, or answers. They stay in the
+                app&apos;s memory until you clear the session or close the app. If you create a
+                proof to share, anyone with the link can read the claim it contains, but not your
+                documents.
+              </p>
+            </SubSection>
+
+            <SubSection title="Website Visitors and Advertising">
+              <p>
+                This website uses Google Ads to measure which ads bring people here. Google may set
+                cookies and receive your IP address, browser and device details, the pages you view,
+                and whether you arrived from an ad. You can manage how Google uses this in{" "}
+                <ExternalLink href="https://myadcenter.google.com">My Ad Center</ExternalLink> and
+                block cookies in your browser settings. The desktop app contains no advertising or
+                ad tracking.
               </p>
             </SubSection>
           </PolicySection>
@@ -153,7 +185,8 @@ export default function PrivacyPage() {
           {/* 4. What We Do NOT Collect */}
           <PolicySection label="04 — WHAT WE DO NOT COLLECT" title="Your financial life stays yours.">
             <p>
-              The following data is never collected, transmitted to, or stored by Custodi:
+              The following data is never sent to or stored on Custodi servers. Where a feature sends
+              it to an outside service, that service is listed in section 06:
             </p>
             <BulletList items={[
               "Transaction history, amounts, or destinations",
@@ -163,7 +196,8 @@ export default function PrivacyPage() {
               "Private keys or seed phrases (stored exclusively in Tauri Stronghold on your device)",
               "Zero-knowledge proof inputs or outputs from Unlink private transfers",
               "USDC balances or on-chain portfolio data",
-              "App usage patterns, session recordings, or crash telemetry",
+              "Documents, questions, or answers from Private AI",
+              "Desktop app usage patterns, session recordings, or crash telemetry",
             ]} />
           </PolicySection>
 
@@ -191,8 +225,8 @@ export default function PrivacyPage() {
           {/* 6. Third-Party Services */}
           <PolicySection label="06 — THIRD PARTIES" title="Services we rely on.">
             <p>
-              Custodi uses a minimal set of third-party services. We do not use advertising
-              networks, behavioral analytics platforms, or data brokers.
+              Custodi uses a small set of third-party services. We do not sell your data or work with
+              data brokers. The only advertising service we use is Google Ads, on this website.
             </p>
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-sm">
@@ -205,10 +239,15 @@ export default function PrivacyPage() {
                 </thead>
                 <tbody className="text-[color:var(--mid)]">
                   {[
-                    ["Stripe", "Subscription payment processing", "Billing info only"],
-                    ["Google Forms", "Early access waitlist", "Email address only"],
-                    ["Base L2", "USDC transaction broadcast", "Signed transaction data (public)"],
-                    ["Monad", "USDC transaction broadcast", "Signed transaction data (public)"],
+                    ["Stripe", "Subscription payment processing", "Name, email address, and payment details"],
+                    ["NEAR AI Cloud", "Private AI answers and proofs (optional)", "Documents you select, questions, and conversation"],
+                    ["Unlink", "Private transfers", "Details needed to process the transfer"],
+                    ["Google Forms", "Early access waitlist", "Name, email address, phone number (optional), and survey answers"],
+                    ["Base L2", "Wallet balances and transactions", "Wallet address, IP address, and signed transactions (public)"],
+                    ["Monad", "Wallet balances and transactions", "Wallet address, IP address, and signed transactions (public)"],
+                    ["Google Ads", "Measuring ads (website only)", "Cookies, IP address, browser details, and pages viewed"],
+                    ["Google Fonts", "Fonts (website only)", "IP address and browser details"],
+                    ["Vercel", "Website hosting", "IP address and browser details"],
                   ].map(([service, purpose, data]) => (
                     <tr key={service} className="border-b border-[color:var(--border)]">
                       <td className="py-3 pr-6 text-[color:var(--off-white)]">{service}</td>
@@ -241,7 +280,7 @@ export default function PrivacyPage() {
           <PolicySection label="08 — YOUR RIGHTS" title="Control over your personal data.">
             <p>
               Depending on your jurisdiction, you may have the following rights regarding the
-              limited personal data we hold (email address and subscription status):
+              limited personal data we hold (waitlist details and subscription status):
             </p>
             <BulletList items={[
               "Access — request a copy of the personal data we hold about you",
@@ -253,8 +292,8 @@ export default function PrivacyPage() {
             ]} />
             <p>
               To exercise any of these rights, contact us at{" "}
-              <a href="mailto:privacy@custodi.app" className="text-[color:var(--custodi-gold)] transition-colors hover:underline">
-                privacy@custodi.app
+              <a href={`mailto:${PRIVACY_EMAIL}`} className="text-[color:var(--custodi-gold)] transition-colors hover:underline">
+                {PRIVACY_EMAIL}
               </a>
               . We will respond within 30 days.
             </p>
@@ -266,8 +305,8 @@ export default function PrivacyPage() {
               Custodi is a financial platform intended for users aged 18 and older. We do not
               knowingly collect personal information from individuals under 18. If you believe a
               minor has provided us with personal data, please contact us immediately at{" "}
-              <a href="mailto:privacy@custodi.app" className="text-[color:var(--custodi-gold)] transition-colors hover:underline">
-                privacy@custodi.app
+              <a href={`mailto:${PRIVACY_EMAIL}`} className="text-[color:var(--custodi-gold)] transition-colors hover:underline">
+                {PRIVACY_EMAIL}
               </a>{" "}
               and we will promptly delete it.
             </p>
@@ -295,8 +334,8 @@ export default function PrivacyPage() {
             </p>
             <HighlightBox>
               <p className="font-mono text-sm text-[color:var(--off-white)]">Custodi Privacy</p>
-              <a href="mailto:privacy@custodi.app" className="font-mono text-sm text-[color:var(--custodi-gold)] transition-colors hover:underline">
-                privacy@custodi.app
+              <a href={`mailto:${PRIVACY_EMAIL}`} className="font-mono text-sm text-[color:var(--custodi-gold)] transition-colors hover:underline">
+                {PRIVACY_EMAIL}
               </a>
             </HighlightBox>
           </PolicySection>
