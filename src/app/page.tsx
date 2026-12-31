@@ -111,17 +111,6 @@ export default function Page() {
             transition={{ duration: 0.7 }}
             className="flex flex-1 flex-col"
           >
-            {/* Desktop-only badge */}
-            <div className="mb-6">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[rgba(201,168,76,.35)] bg-[rgba(201,168,76,.08)] px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.20em] text-[color:var(--custodi-gold)]">
-                <svg className="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <rect x="1" y="2" width="14" height="10" rx="1.5" stroke="currentColor" strokeWidth="1.5"/>
-                  <path d="M5 14h6M8 12v2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-                </svg>
-                Desktop Application Only
-              </span>
-            </div>
-
             <h1 className="mb-6 text-3xl font-bold leading-tight tracking-tight text-[color:var(--off-white)] sm:text-4xl md:text-5xl lg:text-[56px]">
               Your wealth has a{" "}
               <span className="text-[color:var(--custodi-gold)]">security guard.</span>
@@ -130,7 +119,7 @@ export default function Page() {
             <p className="mb-8 max-w-xl text-base leading-relaxed text-[color:var(--mid)] sm:text-lg">
               Custodi is a <strong className="text-[color:var(--off-white)]">desktop application</strong> that stands guard over
               individual and enterprise wealth. Connect your external accounts, view all your financial details in one place,
-              and every transaction is checked with military-grade encryption and mandatory safety checks — locally, on your machine.
+              and every transaction is checked with bank-grade encryption and mandatory safety checks — locally, on your machine.
             </p>
 
             {/* Download info box */}
@@ -163,13 +152,6 @@ export default function Page() {
             <p className="mt-4 text-xs text-[color:var(--mid)]">
               No spam. Just release updates and early access instructions.
             </p>
-
-            <div className="mt-6 flex flex-wrap gap-2">
-              <Pill>DESKTOP ONLY</Pill>
-              <Pill>GUARDED EXECUTION</Pill>
-              <Pill>BANK-GRADE ENCRYPTION</Pill>
-              <Pill>LOCAL BY DESIGN</Pill>
-            </div>
           </motion.div>
 
           {/* Right: Mockup */}
@@ -177,8 +159,19 @@ export default function Page() {
             initial={{ opacity: 0, x: 40 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="flex flex-1 items-center justify-center"
+            className="flex flex-1 flex-col items-center justify-center"
           >
+            {/* Desktop-only badge */}
+            <div className="mb-8 flex justify-center">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[rgba(201,168,76,.35)] bg-[rgba(201,168,76,.08)] px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.20em] text-[color:var(--custodi-gold)]">
+                <svg className="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="1" y="2" width="14" height="10" rx="1.5" stroke="currentColor" strokeWidth="1.5"/>
+                  <path d="M5 14h6M8 12v2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+                </svg>
+                Desktop Application Only
+              </span>
+            </div>
+
             <div className="relative w-full max-w-[500px] lg:max-w-[560px]">
               <div className="absolute inset-0 rounded-2xl bg-[rgba(201,168,76,.08)] blur-3xl" />
               <Image
@@ -187,6 +180,12 @@ export default function Page() {
                 className="relative z-10 w-full rounded-2xl border border-[rgba(201,168,76,.35)] shadow-[0_0_40px_rgba(201,168,76,.25)] transition-transform duration-300 ease-out hover:scale-105"
                 priority
               />
+            </div>
+
+            <div className="mt-8 flex flex-wrap justify-center gap-2">
+              <Pill>GUARDED EXECUTION</Pill>
+              <Pill>BANK-GRADE ENCRYPTION</Pill>
+              <Pill>LOCAL BY DESIGN</Pill>
             </div>
           </motion.div>
         </div>

@@ -116,7 +116,7 @@ const AppDescriptionSection = () => {
                         <path d="M3 8l2 2 5-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                       </svg>
                     </div>
-                    <span className="text-xs text-[color:var(--mid)]">Military-grade encryption, locally on your machine</span>
+                    <span className="text-xs text-[color:var(--mid)]">Bank-grade encryption, locally on your machine</span>
                   </div>
                   <div className="flex items-start gap-3">
                     <div className="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded bg-[rgba(201,168,76,.20)]">

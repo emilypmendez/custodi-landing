@@ -10,7 +10,7 @@ const securityFeatures = [
     icon: Lock,
     title: "AES-256 Encryption",
     description:
-      "All credentials, keys, and account data are encrypted at rest using AES-256 — the same standard used by governments and military institutions worldwide.",
+      "All credentials, keys, and account data are encrypted at rest using AES-256 — the same standard used by banks and governments worldwide.",
   },
   {
     icon: Key,
