@@ -71,7 +71,8 @@ const out = (x) => 1 - (1 - x) ** 3;
 const p = (t, a, d = 0.6, f = out) => f(clamp((t - a) / d));
 const fade = (t, a, b, d = 0.45) => Math.min(p(t, a, d), 1 - p(t, b - d, d));
 
-const shield = `<svg viewBox="0 0 22 22" width="100%"><path d="M11 2L20 5.5V12C20 16.5 16 19.5 11 21V2Z" fill="#8B6914"/><path d="M11 2L20 5.5V12C20 16.5 16 19.5 11 21C6 19.5 2 16.5 2 12V5.5Z" stroke="#C9A84C" stroke-width=".5" fill="none"/><path d="M11 2V21" stroke="#C9A84C" stroke-width=".35"/><path d="M2.25 14Q2 7.5 20 5.5" stroke="#C9A84C" stroke-width=".55" fill="none"/></svg>`;
+// Exact paths from public/custodi-logo.svg. Both inner curves are intentional.
+const shield = `<svg viewBox="0 0 22 22" width="100%"><path d="M11 2L20 5.5V12C20 16.5 16 19.5 11 21V2Z" fill="#8B6914"/><path d="M11 2L20 5.5V12C2 16.5 6 19.5 11 21C6 19.5 2 16.5 2 12V5.5L11 2Z" stroke="#C9A84C" stroke-width=".5" fill="none"/><path d="M11 2L20 5.5V12C20 16.5 16 19.5 11 21L11 2Z" stroke="#C9A84C" stroke-width=".35" fill="none"/><path d="M2.25 14 Q2 7.5 20 5.5" stroke="#C9A84C" stroke-width=".55" fill="none"/></svg>`;
 $("logo1").innerHTML = $("logo2").innerHTML = shield;
 
 const chrome = (on) => `<div class="side">${shield}${["HOME", "WALLET", "PRIVATE AI", "SEND", "ACTIVITY", "CONTACTS", "OPERATIONS"]
