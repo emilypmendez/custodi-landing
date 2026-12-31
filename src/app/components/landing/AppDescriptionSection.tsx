@@ -13,7 +13,7 @@ const audiences = [
     available: true,
     description: "See all your accounts in one place, with a safety check on every transaction before it goes out.",
     features: [
-      "One view of your cash and crypto",
+      "One view of your crypto, with cash coming soon",
       "A safety check on every transaction",
       "Bank-grade encryption",
       "Safety checks run on your device",
@@ -51,7 +51,7 @@ const AppDescriptionSection = () => {
             <span className="text-[color:var(--off-white)] text-2xl">Efficiency & Safety for Finance Management</span>
           </h2>
           <p className="mx-auto max-w-2xl text-lg leading-relaxed text-[#d0d0d0] sm:text-xl">
-            Custodi will never hold your funds. They stay in your own accounts and wallets until you decide to move them from Custodi&apos;s console.
+            Custodi will never hold your funds. They stay in your own accounts and wallets until you decide to move them from within the console.
           </p>
         </motion.div>
 

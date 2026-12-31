@@ -2,7 +2,7 @@ import SafetyScreenshots from "../assets/SafetyScreenshots";
 
 const DemoSection = () => {
   return (
-    <section className="border-y border-[color:var(--border)] py-24">
+    <section className="py-20">
         <div className="mx-auto w-[min(1120px,calc(100%-48px))]">
             <div className="mb-16 text-center">
             <span className="mb-4 block font-mono text-[11px] uppercase tracking-[0.20em] text-[color:var(--custodi-gold)]">
