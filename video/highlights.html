@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<!-- Source for public/videos/custodi-highlights.mp4. See render.mjs. Open in a browser to preview it live.
+     The app screens are drawn recreations of custodi-app (dashboard, SendModal, PrivateAIPage) with demo data. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Custodi highlights</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+:root{--gold:#C9A84C;--green:#22C55E;--red:#EF4444;--amber:#F59E0B;--purple:#A855F7;--line:#2E2E2E;--text:#D8D8D8;--mid:#A8A8A8;--panel:#1A1A1A}
+*{box-sizing:border-box;margin:0}
+body{background:#0d0f13;overflow:hidden;font-family:Inter,sans-serif;color:var(--text)}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:radial-gradient(1100px 620px at 50% 12%,#2a2413 0,#12141a 62%,#0d0f13 100%)}
+.scene,.cap{position:absolute;inset:0;opacity:0}
+.cap{bottom:auto;height:236px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:74px;font-weight:700;letter-spacing:-.025em;line-height:1.12;color:#f7f7f7;padding:0 100px}
+.cap b{color:var(--gold);font-weight:700}
+.win{position:absolute;left:160px;top:246px;width:1600px;height:900px;border-radius:26px 26px 0 0;overflow:hidden;background:#0a0a0a;border:2px solid rgba(201,168,76,.45);box-shadow:0 0 110px rgba(201,168,76,.2)}
+.app{position:absolute;left:0;top:0;width:1280px;height:800px;transform-origin:0 0;font-family:Arial,Helvetica,sans-serif;background:#0f0f0f}
+.serif{font-family:Georgia,serif}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}
+.lab{font-size:12px;letter-spacing:.17em;font-weight:700;color:var(--mid)}
+.demo{font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--amber);border:1px solid #7a5310;background:#2a1e09;border-radius:3px;padding:2px 6px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}
+.side{position:absolute;left:0;top:0;bottom:0;width:150px;background:#090909;border-right:1px solid var(--line);padding:14px 10px;text-align:center}
+.side svg{width:34px;margin-bottom:18px}
+.nav{font-size:11px;letter-spacing:.16em;font-weight:700;color:#777;height:52px;line-height:50px;border-radius:7px;border:1px solid transparent;margin-bottom:4px}
+.nav.on{color:var(--gold);background:#221d10;border-color:#4b3e1a}
+.top{position:absolute;left:150px;right:0;top:0;height:54px;border-bottom:1px solid var(--line);padding:9px 22px;font-size:11px;letter-spacing:.14em}
+.main{position:absolute;left:172px;top:72px;right:28px}
+.sig{display:flex;gap:12px;align-items:center;height:47px}
+.sig i{font-style:normal;font-size:20px;width:22px;text-align:center}
+.sig div{flex:1;font-size:16px;line-height:1.25}.sig small{display:block;font-size:12.5px;color:#999}
+.sig span{font-size:15px}
+#intro,#end{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.word{font-family:Georgia,serif;letter-spacing:.14em;color:#fff;font-size:120px;line-height:1.2}
+.tag{font-size:64px;font-weight:600;color:var(--gold);letter-spacing:-.02em}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="scene" id="intro">
+    <div id="logo1" style="width:300px;height:300px"></div>
+    <div class="word" id="word">CUSTODI</div>
+    <div class="tag" id="tag" style="margin-top:14px">Your finances. Guarded.</div>
+  </div>
+
+  <div class="scene" id="dash"><div class="win"><div class="app" id="dashApp"></div></div></div>
+  <div class="scene" id="safe"><div class="win"><div class="app" id="safeApp"></div></div></div>
+  <div class="scene" id="ai"><div class="win"><div class="app" id="aiApp"></div></div></div>
+
+  <div class="cap" id="c1"><span>All your money. <b>One clear view.</b></span></div>
+  <div class="cap" id="c2"><span>Every transaction is <b>checked first.</b></span></div>
+  <div class="cap" id="c3"><span>Too risky? <b style="color:#ff6b6b">It’s blocked.</b> No override.</span></div>
+  <div class="cap" id="c4"><span>Ask <b>private questions</b> about your money.</span></div>
+  <div class="cap" id="c5"><span>Secure hardware, <b>verified before<br>your documents are sent.</b></span></div>
+
+  <div class="scene" id="end">
+    <div id="logo2" style="width:220px;height:220px"></div>
+    <div style="font-size:100px;font-weight:700;letter-spacing:-.03em;color:#fff;margin-top:26px;line-height:1.1">Your wealth has a<br><span style="color:var(--gold)">security guard.</span></div>
+    <div style="font-size:46px;color:#d6d6d6;margin-top:40px">Desktop app for macOS, Windows, and Linux</div>
+  </div>
+</div>
+<script>
+const DURATION = 38.5;
+const $ = (id) => document.getElementById(id);
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = (x) => (x < 0.5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2);
+const out = (x) => 1 - (1 - x) ** 3;
+/** Eased 0→1 progress starting at `a` and lasting `d` seconds. */
+const p = (t, a, d = 0.6, f = out) => f(clamp((t - a) / d));
+const fade = (t, a, b, d = 0.45) => Math.min(p(t, a, d), 1 - p(t, b - d, d));
+
+const shield = `<svg viewBox="0 0 22 22" width="100%"><path d="M11 2L20 5.5V12C20 16.5 16 19.5 11 21V2Z" fill="#8B6914"/><path d="M11 2L20 5.5V12C20 16.5 16 19.5 11 21C6 19.5 2 16.5 2 12V5.5Z" stroke="#C9A84C" stroke-width=".5" fill="none"/><path d="M11 2V21" stroke="#C9A84C" stroke-width=".35"/><path d="M2.25 14Q2 7.5 20 5.5" stroke="#C9A84C" stroke-width=".55" fill="none"/></svg>`;
+$("logo1").innerHTML = $("logo2").innerHTML = shield;
+
+const chrome = (on) => `<div class="side">${shield}${["HOME", "WALLET", "PRIVATE AI", "SEND", "ACTIVITY", "CONTACTS", "OPERATIONS"]
+  .map((n) => `<div class="nav ${n === on ? "on" : ""}">${n}</div>`).join("")}</div>
+  <div class="top serif"><span style="color:var(--gold);font-size:13px">Custodi</span><br><span style="color:#fff">YOUR FINANCES. GUARDED.</span></div>`;
+
+// Dashboard
+const wallets = [
+  ["CASH", "#1b873f", 47900.39, "8 currencies", "$5,634.15", "$2,277.56", 1],
+  ["CRYPTO", "#A855F7", 7081.38, "Monad Testnet · test funds", "$310.00", "$4.53", 0],
+  ["VAULT", "#c69026", 2500, "Monad Testnet · private", "$2,500.00", "$0.00", 1],
+];
+const bars = [1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1, 3, 1, 1, 1];
+const activity = [["Groceries", "Cash · Yesterday", "-84.20 USD", "#1b873f"], ["Payroll", "Cash · 2d ago", "+2,450.00 USD", "#1b873f"], ["Electricity bill", "Cash · 3d ago", "-96.40 USD", "#1b873f"], ["Sent to 0xA9E3…21F6", "Crypto · 4d ago", "-2.50 USDCm", "#A855F7"]];
+$("dashApp").innerHTML = chrome("HOME") + `<div class="main">
+  <div class="lab" style="margin-bottom:20px">WHERE YOUR MONEY IS</div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">${wallets.map(([n, c, , s, i, o, d], k) => `
+    <div class="card wal" style="border-color:${c}88;height:190px"><div class="row"><span class="lab" style="white-space:nowrap"><span class="dot" style="background:${c}"></span>${n} ${d ? '<span class="demo">DEMO</span>' : ""}</span><span style="font-size:11px;color:var(--mid);text-align:right">${s}</span></div>
+    <div class="serif" id="w${k}" style="font-size:37px;color:#fff;margin:14px 0 10px"></div>
+    <div style="display:flex;gap:26px;font-size:12px;color:var(--mid);line-height:1.5"><div>Came in<br><b style="color:#fff;font-weight:400;font-size:14px">${i}</b></div><div>Went out<br><b style="color:#fff;font-weight:400;font-size:14px">${o}</b></div></div></div>`).join("")}</div>
+  <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-top:16px">
+    <div class="card" style="height:320px"><div class="lab">HOW BUSY EACH WALLET IS</div>
+      <div style="display:flex;align-items:flex-end;gap:5px;height:225px;margin-top:20px;border-bottom:1px solid #444">${bars.map((v) => `<div class="bar" data-v="${v}" style="flex:1;border-radius:3px 3px 0 0;background:${v > 1 ? "#A855F7" : "#1b873f"}"></div>`).join("")}</div></div>
+    <div class="card" style="height:320px"><div class="lab" style="margin-bottom:10px">WHAT’S BEEN HAPPENING</div>${activity.map(([a, b, c, d]) => `<div class="row act" style="border-top:1px solid var(--line);padding:10px 0;font-size:14px"><span><span class="dot" style="background:${d}"></span>${a}<br><small style="margin-left:18px;color:var(--mid);font-size:12px">${b}</small></span><span style="color:#fff">${c}</span></div>`).join("")}</div>
+  </div></div>`;
+
+// Safety review: the RED scenario from SafetyReviewIllustration.tsx
+const G = ["✓", "#22C55E"], W = ["⚠", "#C9A84C"], X = ["✗", "#EF4444"];
+const signals = [
+  [X, "Behavioral Baseline", "Exceeds your typical maximum by 200%", 15], [W, "Trust Graph", "Not in your trust network", 50],
+  [W, "Recipient Trust Score", "First transaction to new recipient", 45], [X, "Transaction Amount", "High-risk amount tier", 15],
+  [W, "Amount Pattern", "Large round amount", 55], [G, "Time of Day", "During normal hours (14:00)", 93],
+  [W, "Velocity Check", "5 transactions today", 60], [G, "Device Recognition", "Known device (MacBook Pro)", 97],
+  [G, "Geolocation Match", "Transaction from known location", 96],
+];
+$("safeApp").innerHTML = `<div style="position:absolute;left:240px;top:24px;width:800px;background:var(--panel);border:1px solid #3a3a3a;border-radius:16px;padding:24px 30px">
+  <div class="lab" style="font-weight:400">NEW TRANSACTION</div>
+  <div class="row"><span class="serif" style="font-size:34px;color:#fff">Send 1,500.00 MON</span><span style="font-size:17px;color:var(--mid)">To <span style="color:#fff">0x7a3f…c91e</span></span></div>
+  <div id="verdict" style="display:flex;align-items:center;gap:20px;margin:18px 0;border:1px solid;border-radius:10px;padding:16px 20px"><span id="vdot" style="width:38px;height:38px;border-radius:50%"></span><div><div id="vtitle" style="font-size:25px;font-weight:700"></div><div id="vsub" style="font-size:16px;color:#bbb;margin-top:3px"></div></div></div>
+  <div style="background:#111;border:1px solid var(--line);border-radius:10px;padding:16px 20px"><div class="row" style="margin-bottom:6px"><span class="lab">SAFETY SIGNALS</span><span id="count" style="font-size:14px;color:var(--mid)"></span></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;column-gap:34px">${signals.map(([[i, c], n, r, s]) => `<div class="sig"><i style="color:${c}">${i}</i><div>${n}<small>${r}</small></div><span style="color:${c}">${s}%</span></div>`).join("")}</div></div>
+  <div id="back" style="margin-top:18px;border:1px solid #6b5a2a;border-radius:6px;color:var(--gold);font-weight:700;font-size:16px;padding:13px;text-align:center">BACK</div></div>`;
+
+// Private AI: answers are drawn from the app's fictional sample documents
+const question = "Anything unusual in my spending I should look at?";
+$("aiApp").innerHTML = chrome("PRIVATE AI") + `
+  <div class="card" style="position:absolute;left:172px;top:72px;width:270px;height:640px;padding:18px"><div class="lab" style="color:var(--gold)">PRIVATE AI</div><div class="serif" style="font-size:23px;color:#fff;margin:6px 0 20px;line-height:1.2">Ask privately, prove selectively</div><div class="lab" style="margin-bottom:10px">DOCUMENTS</div>
+  ${["checking_aug-oct.csv", "paystub_oct-30.txt", "credit_card_oct.csv"].map((d) => `<div class="doc" style="border:1px solid #57481f;background:#29230f;border-radius:7px;padding:10px 12px;margin-bottom:10px;font-size:14px"><span style="color:var(--gold)">☑</span> ${d}<br><small style="color:var(--amber);margin-left:20px">Fictional sample</small></div>`).join("")}</div>
+  <div class="card" style="position:absolute;left:460px;top:72px;right:28px;height:640px;padding:22px;font-size:19px;line-height:1.45">
+    <div id="q" style="margin-left:auto;width:fit-content;background:#29230f;border:1px solid #57481f;border-radius:10px;padding:13px 18px;color:#fff"></div>
+    <div id="wait" style="position:absolute;top:96px;left:22px;border:1px solid var(--line);background:#242424;border-radius:10px;padding:13px 18px;color:#c4c4c4">Verifying the secure hardware…</div>
+    <div id="ans" style="margin-top:18px;background:#242424;border:1px solid var(--line);border-radius:10px;padding:18px 22px"><div style="color:#fff">Three things stand out:</div>
+    ${[["$2,400 wire", " to QX Trading Ltd, plus a $45 fee"], ["Gym charged twice", " on September 11"], ["Cloud storage", " went from $9.99 to $29.99"]].map(([a, b]) => `<div class="pt" style="margin-top:11px"><span style="color:var(--gold)">•</span> <b style="color:#fff">${a}</b>${b}</div>`).join("")}</div>
+    <div id="ver" style="margin-top:14px;border:1px solid rgba(34,197,94,.45);background:rgba(34,197,94,.1);border-radius:10px;padding:14px 20px"><b style="color:var(--green);letter-spacing:.05em">✓ VERIFIED</b> <span style="color:#ccc;margin-left:8px">Ran in secure hardware (TEE)</span></div>
+  </div>`;
+
+/** Frame the 1280px-wide app inside the 1600px window: keyframes are [time, scale, centerX, topY]. */
+function camera(el, t, keys) {
+  let [, s, x, y] = keys[0];
+  for (let i = 1; i < keys.length; i++) {
+    const [a, s2, x2, y2] = keys[i], k = p(t, a, 1.3, ease);
+    s += (s2 - s) * k; x += (x2 - x) * k; y += (y2 - y) * k;
+  }
+  el.style.transform = `scale(${s}) translate(${clamp(800 / s - x, 1600 / s - 1280, 0)}px,${-y}px)`;
+}
+const show = (el, k, dy = 24) => { el.style.opacity = k; el.style.transform = `translateY(${(1 - k) * dy}px)`; };
+const money = (v) => "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const all = (root, sel) => [...$(root).querySelectorAll(sel)];
+
+/** Draw the frame at `t` seconds. Depends only on `t`, so frames can render in any order. */
+function render(t) {
+  const scene = (id, a, b) => { const k = fade(t, a, b, 0.5); $(id).style.opacity = k; $(id).style.visibility = k ? "visible" : "hidden"; };
+  scene("intro", -1, 4); scene("dash", 3.8, 13); scene("safe", 12.8, 24); scene("ai", 23.8, 34.2);
+  $("end").style.opacity = p(t, 34, 0.6); $("end").style.transform = `translateY(${(1 - p(t, 34, 0.9)) * 40}px)`;
+
+  $("logo1").style.transform = `scale(${0.8 + 0.2 * p(t, 0, 1.2)})`; $("logo1").style.opacity = p(t, 0, 0.7);
+  show($("word"), p(t, 0.5, 0.8)); show($("tag"), p(t, 1.2, 0.8));
+
+  [["c1", 4, 12.9], ["c2", 13.1, 18.9], ["c3", 19.1, 23.9], ["c4", 24.1, 28.9], ["c5", 29.1, 34.1]].forEach(([id, a, b]) => {
+    $(id).style.opacity = fade(t, a, b, 0.35); $(id).style.transform = `translateY(${(1 - p(t, a, 0.6)) * 26}px)`;
+  });
+
+  camera($("dashApp"), t, [[0, 1.25, 640, 0], [6.6, 2.12, 537, 62], [9.4, 2.12, 901, 62]]);
+  wallets.forEach((w, i) => { $("w" + i).textContent = money(w[2] * p(t, 4.3 + i * 0.2, 1.6)); });
+  all("dashApp", ".wal").forEach((e, i) => show(e, p(t, 4 + i * 0.15)));
+  all("dashApp", ".bar").forEach((e, i) => { e.style.height = `${e.dataset.v * 72 * p(t, 4.6 + i * 0.03, 0.8)}px`; });
+  all("dashApp", ".act").forEach((e, i) => show(e, p(t, 4.7 + i * 0.12), 12));
+
+  camera($("safeApp"), t, [[0, 1.42, 640, 4], [18.7, 1.9, 640, 18]]);
+  const done = signals.filter((_, i) => t >= 14.4 + i * 0.42).length, blocked = p(t, 18.7, 0.35);
+  all("safeApp", ".sig").forEach((e, i) => show(e, p(t, 14.4 + i * 0.42, 0.35), 10));
+  const c = blocked ? "#EF4444" : "#C9A84C", pulse = 0.5 + 0.5 * Math.sin(t * 5);
+  Object.assign($("verdict").style, { borderColor: c + "99", background: c + (blocked ? "33" : "1c"), transform: `scale(${1 + 0.035 * Math.sin(Math.PI * clamp((t - 18.7) / 0.5))})` });
+  Object.assign($("vdot").style, { background: c, boxShadow: `0 0 ${14 + 22 * pulse}px ${c}` });
+  $("vtitle").style.color = blocked ? "#ff6b6b" : c;
+  $("vtitle").textContent = blocked ? "Safety Agent: Blocked" : "Safety Agent: Checking…";
+  $("vsub").textContent = blocked ? "Transaction blocked for safety" : "Reviewing this transaction before it goes out";
+  $("count").textContent = blocked ? "2 signals blocked" : `${done} of 9 checked`; $("count").style.color = blocked ? "#ff6b6b" : "#A8A8A8";
+
+  camera($("aiApp"), t, [[0, 1.25, 640, 0], [25.3, 1.95, 862, 58]]);
+  all("aiApp", ".doc").forEach((e, i) => show(e, p(t, 24.2 + i * 0.15), 12));
+  $("q").textContent = question.slice(0, Math.round(question.length * clamp((t - 25) / 1.4))) || " ";
+  $("q").style.opacity = p(t, 24.9, 0.2);
+  $("wait").style.opacity = fade(t, 26.6, 28, 0.25);
+  show($("ans"), p(t, 28, 0.5)); all("aiApp", ".pt").forEach((e, i) => show(e, p(t, 28.3 + i * 0.5, 0.45), 10));
+  show($("ver"), p(t, 30, 0.5));
+}
+
+if (location.hash !== "#render") {
+  const start = performance.now();
+  const loop = (now) => { render(((now - start) / 1000) % (DURATION + 1)); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

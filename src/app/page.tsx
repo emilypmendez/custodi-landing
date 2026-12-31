@@ -14,6 +14,7 @@ import FAQSection from "@/app/components/landing/FAQSection";
 import heroMockup from "@/app/components/assets/media/screens/custodi-demo.png";
 import ArchitectureDiagram from "./components/assets/ArchitectureDiagram";
 import AppDescriptionSection from "./components/landing/AppDescriptionSection";
+import HighlightsVideoSection from "./components/landing/HighlightsVideoSection";
 import UnifiedAccountsSection from "./components/landing/UnifiedAccountsSection";
 import AnimatedDivider from "./components/decorative/AnimatedDivider";
 import FloatingOrbs from "./components/decorative/FloatingOrbs";
@@ -193,6 +194,9 @@ export default function Page() {
 
       {/* APP DESCRIPTION */}
       <AppDescriptionSection />
+
+      {/* HIGHLIGHTS VIDEO */}
+      <HighlightsVideoSection />
 
       {/* UNIFIED ACCOUNTS */}
       <UnifiedAccountsSection />
