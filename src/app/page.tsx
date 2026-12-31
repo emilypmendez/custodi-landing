@@ -14,6 +14,8 @@ import FAQSection from "@/app/components/landing/FAQSection";
 import heroMockup from "@/app/components/assets/media/screens/custodi-demo.png";
 import ArchitectureDiagram from "./components/assets/ArchitectureDiagram";
 import AppDescriptionSection from "./components/landing/AppDescriptionSection";
+import Availability from "./components/landing/Availability";
+import HighlightsVideoSection from "./components/landing/HighlightsVideoSection";
 import UnifiedAccountsSection from "./components/landing/UnifiedAccountsSection";
 import AnimatedDivider from "./components/decorative/AnimatedDivider";
 import FloatingOrbs from "./components/decorative/FloatingOrbs";
@@ -135,6 +137,11 @@ export default function Page() {
                   Install the Custodi desktop app, link your external financial accounts, and get a unified, encrypted view
                   of your entire financial infrastructure — with zero data leaving your machine.
                 </p>
+                <Availability
+                  today="Crypto wallets, and safety checks when you send"
+                  soon="Bank and brokerage linking"
+                  className="mt-4"
+                />
                 <PlatformBadges className="mt-4 border-t border-[color:var(--border)] pt-3" />
               </div>
             </div>
@@ -194,17 +201,14 @@ export default function Page() {
       {/* APP DESCRIPTION */}
       <AppDescriptionSection />
 
-      {/* UNIFIED ACCOUNTS */}
-      <UnifiedAccountsSection />
+      {/* HIGHLIGHTS VIDEO */}
+      <HighlightsVideoSection />
 
       {/* HOW IT WORKS */}
       <StepsSection />
 
-      {/* SECURITY */}
-      <div className="px-8">
-        <AnimatedDivider variant="gradient" />
-      </div>
-      <SecuritySection />
+      {/* UNIFIED ACCOUNTS */}
+      <UnifiedAccountsSection />
 
       {/* SAFETY AGENT */}
       <SafetyAgentSection />
@@ -212,14 +216,18 @@ export default function Page() {
       {/* DEMO */}
       <DemoSection />
 
+      {/* ********************* */}
+
+      {/* SECURITY */}
+      <SecuritySection />
+
       {/* PLATFORM CAPABILITIES */}
       <PlatformCapabilitiesSection />
 
       {/* SAFETY IS STRUCTURAL */}
-      <div className="px-8">
-        <AnimatedDivider variant="shimmer" />
-      </div>
       <FeaturesSection />
+
+      {/* ********************* */}
 
       {/* ARCHITECTURE */}
       <section id="architecture" className="py-16">

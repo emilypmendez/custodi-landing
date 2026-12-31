@@ -30,31 +30,14 @@ const platforms = [
   { name: "Linux", Icon: LinuxIcon },
 ];
 
-type Variant = "inline" | "pill" | "icons";
+type Variant = "inline" | "icons";
 
 /**
  * Shows the supported desktop platforms.
  * - inline: "Available for" label + icon/name pairs (hero download box)
- * - pill:   compact bordered tag matching the StepsSection tags
  * - icons:  icons only with accessible labels (footer)
  */
 const PlatformBadges = ({ variant = "inline", className = "" }: { variant?: Variant; className?: string }) => {
-  if (variant === "pill") {
-    return (
-      <span
-        className={`inline-flex items-center gap-2.5 rounded-full border border-[color:var(--border)] bg-[#14141466] px-3 py-1 font-mono text-[10px] tracking-[0.15em] text-[color:var(--mid)] ${className}`}
-        aria-label="Available for macOS, Windows and Linux"
-      >
-        {platforms.map(({ name, Icon }) => (
-          <span key={name} className="inline-flex items-center gap-1">
-            <Icon className="h-3 w-3" />
-            {name}
-          </span>
-        ))}
-      </span>
-    );
-  }
-
   if (variant === "icons") {
     return (
       <ul className={`flex items-center gap-4 text-[color:var(--mid)] ${className}`} aria-label="Supported platforms">

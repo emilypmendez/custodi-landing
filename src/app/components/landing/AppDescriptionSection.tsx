@@ -1,214 +1,103 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ChevronDown } from "lucide-react";
+import { Check } from "lucide-react";
 import FloatingOrbs from "@/app/components/decorative/FloatingOrbs";
 import GhostlyWatermark from "@/app/components/decorative/GhostlyWatermark";
 import GridBackground from "@/app/components/decorative/GridBackground";
 
+const audiences = [
+  {
+    title: "For Individuals",
+    badge: "Available now",
+    available: true,
+    description: "See all your accounts in one place, with a safety check on every transaction before it goes out.",
+    features: [
+      "One view of your crypto, with cash coming soon",
+      "A safety check on every transaction",
+      "Bank-grade encryption",
+      "Safety checks run on your device",
+    ],
+  },
+  {
+    title: "For Businesses",
+    badge: "Coming soon",
+    available: false,
+    description: "Set spending rules for your team, and require more than one approval before money moves.",
+    features: ["Team spending rules", "Multi-signature approvals", "Team access controls", "Full audit trails"],
+  },
+];
+
 const AppDescriptionSection = () => {
-  const container = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15,
-        delayChildren: 0.1,
-      },
-    },
-  };
-
-  const item = {
-    hidden: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.6 } },
-  };
-
-  const scrollArrow = {
-    initial: { y: 0 },
-    animate: { y: [0, 8, 0] },
-    transition: { duration: 2, repeat: Infinity, ease: "easeInOut" as const },
-  };
-
   return (
-    <section className="relative border-t border-[color:var(--border)] py-24 overflow-hidden">
+    <section className="relative overflow-hidden pb-12 pt-20">
       <GridBackground opacity={0.02} />
       <FloatingOrbs count={2} intensity="light" />
       <GhostlyWatermark opacity={0.05} scale={0.8} position="top-right" />
-      <GhostlyWatermark opacity={0.04} scale={0.6} position="bottom-left" />
 
-      <div className="mx-auto w-[min(1120px,calc(100%-48px))] relative z-10">
-        {/* Header Section */}
+      <div className="relative z-10 mx-auto w-[min(1120px,calc(100%-48px))]">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="mb-20 text-center"
+          className="mb-12 text-center"
         >
-          <span className="mb-4 block font-mono text-[11px] uppercase tracking-[0.20em] text-[color:var(--custodi-gold)]">
-            What Custodi Is
+          <span className="mb-4 block font-mono text-sm uppercase tracking-[0.16em] text-[color:var(--custodi-gold)]">
+            About This App
           </span>
-          <h2 className="mb-6 text-3xl font-bold text-[color:var(--off-white)] sm:text-4xl">
-            Not a bank.{" "}
-            <span className="text-[color:var(--custodi-gold)]">A safety layer for your finances.</span>
+          <h2 className="mb-6 text-3xl font-bold leading-tight text-[color:var(--off-white)] sm:text-4xl lg:text-5xl">
+            <span className="text-[color:var(--custodi-gold)]">What is Custodi?</span><br/>
+            <span className="text-[color:var(--off-white)] text-2xl">Efficiency & Safety for Finance Management</span>
           </h2>
-          <p className="mx-auto max-w-2xl text-[color:var(--mid)]">
-            Custodi is autonomous financial governance — independent of banks, brokerages, and custody providers.
-            We don't hold your money. We protect your financial decisions through AI-enforced safety and encryption,
-            locally on your machine.
+          <p className="mx-auto max-w-2xl text-lg leading-relaxed text-[#d0d0d0] sm:text-xl">
+            Custodi will never hold your funds. They stay in your own accounts and wallets until you decide to move them from within the console.
           </p>
         </motion.div>
 
-        {/* Personas Section */}
-        <motion.div
-          variants={container}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true }}
-          className="mb-20"
-        >
-          <div className="grid gap-8 md:grid-cols-2">
-            {/* Individual - Active */}
+        <div className="grid gap-6 md:grid-cols-2">
+          {audiences.map(({ title, badge, available, description, features }, i) => (
             <motion.div
-              variants={item}
-              className="relative group"
+              key={title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: i * 0.15 }}
+              className={`rounded-2xl border p-6 sm:p-8 ${
+                available
+                  ? "border-[rgba(201,168,76,.45)] bg-[#1f1c14]"
+                  : "border-[rgba(255,255,255,.14)] bg-[#1a1a1a]"
+              }`}
             >
-              {/* Glow effect for active persona */}
-              <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-[rgba(201,168,76,.15)] to-transparent blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-
-              <div className="relative rounded-2xl border border-[rgba(201,168,76,.35)] bg-[rgba(201,168,76,.06)] p-8 backdrop-blur-sm transition-all duration-300 group-hover:border-[rgba(201,168,76,.55)] group-hover:bg-[rgba(201,168,76,.10)]">
-                {/* Badge */}
-                <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[rgba(201,168,76,.35)] bg-[rgba(201,168,76,.10)] px-3 py-1">
-                  <div className="h-2 w-2 rounded-full bg-[color:var(--custodi-gold)] animate-pulse" />
-                  <span className="font-mono text-xs text-[color:var(--custodi-gold)]">AVAILABLE NOW</span>
-                </div>
-
-                <h3 className="mb-3 text-lg font-semibold text-[color:var(--off-white)]">
-                  For Individuals
-                </h3>
-
-                <p className="mb-6 text-sm leading-relaxed text-[color:var(--mid)]">
-                  Take control of your finances with a security guard on every transaction. Connect all your accounts, view unified balances,
-                  and execute transactions with safety built in — not bolted on.
-                </p>
-
-                {/* Features list */}
-                <div className="space-y-3">
-                  <div className="flex items-start gap-3">
-                    <div className="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded bg-[rgba(201,168,76,.20)]">
-                      <svg className="h-2.5 w-2.5 text-[color:var(--custodi-gold)]" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M3 8l2 2 5-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                      </svg>
-                    </div>
-                    <span className="text-xs text-[color:var(--mid)]">Unified view of all your accounts</span>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <div className="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded bg-[rgba(201,168,76,.20)]">
-                      <svg className="h-2.5 w-2.5 text-[color:var(--custodi-gold)]" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M3 8l2 2 5-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                      </svg>
-                    </div>
-                    <span className="text-xs text-[color:var(--mid)]">AI-enforced safety on every transaction</span>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <div className="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded bg-[rgba(201,168,76,.20)]">
-                      <svg className="h-2.5 w-2.5 text-[color:var(--custodi-gold)]" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M3 8l2 2 5-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                      </svg>
-                    </div>
-                    <span className="text-xs text-[color:var(--mid)]">Bank-grade encryption, locally on your machine</span>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <div className="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded bg-[rgba(201,168,76,.20)]">
-                      <svg className="h-2.5 w-2.5 text-[color:var(--custodi-gold)]" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M3 8l2 2 5-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                      </svg>
-                    </div>
-                    <span className="text-xs text-[color:var(--mid)]">Zero data leaves your device</span>
-                  </div>
-                </div>
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                <h3 className="text-2xl font-semibold text-[color:var(--off-white)]">{title}</h3>
+                <span
+                  className={`rounded-full border px-3 py-1 text-sm font-medium ${
+                    available
+                      ? "border-[rgba(201,168,76,.45)] bg-[rgba(201,168,76,.12)] text-[color:var(--custodi-gold)]"
+                      : "border-[rgba(255,255,255,.2)] text-[#c4c4c4]"
+                  }`}
+                >
+                  {badge}
+                </span>
               </div>
+
+              <p className="mb-6 text-base leading-relaxed text-[#d0d0d0] sm:text-lg">{description}</p>
+
+              <ul className="space-y-3">
+                {features.map((feature) => (
+                  <li key={feature} className="flex items-start gap-3 text-base text-[#e0e0e0]">
+                    <Check
+                      aria-hidden="true"
+                      className={`mt-1 h-5 w-5 shrink-0 ${available ? "text-[color:var(--custodi-gold)]" : "text-[#9a9a9a]"}`}
+                    />
+                    {feature}
+                  </li>
+                ))}
+              </ul>
             </motion.div>
-
-            {/* Business - Disabled/Coming Soon */}
-            <motion.div
-              variants={item}
-              className="relative opacity-50 pointer-events-none"
-            >
-              <div className="absolute -inset-0.5 rounded-2xl bg-gradient-to-br from-[rgba(100,100,100,.1)] to-transparent blur-xl" />
-
-              <div className="relative rounded-2xl border border-[rgba(255,255,255,.1)] bg-[#1a1a1a] p-8">
-                {/* Coming Soon Badge */}
-                <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[rgba(255,255,255,.15)] bg-[rgba(255,255,255,.05)] px-3 py-1">
-                  <span className="font-mono text-xs text-[rgba(255,255,255,.4)]">COMING SOON</span>
-                </div>
-
-                <h3 className="mb-3 text-lg font-semibold text-[rgba(255,255,255,.4)]">
-                  For Businesses
-                </h3>
-
-                <p className="mb-6 text-sm leading-relaxed text-[rgba(255,255,255,.3)]">
-                  Govern organizational spend with policy-based execution and multi-signature approvals.
-                  Deploy autonomous financial controls across your team.
-                </p>
-
-                {/* Features list - grayed out */}
-                <div className="space-y-3">
-                  <div className="flex items-start gap-3">
-                    <div className="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded bg-[rgba(255,255,255,.05)]">
-                      <svg className="h-2.5 w-2.5 text-[rgba(255,255,255,.2)]" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M3 8l2 2 5-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                      </svg>
-                    </div>
-                    <span className="text-xs text-[rgba(255,255,255,.3)]">Policy-based spend governance</span>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <div className="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded bg-[rgba(255,255,255,.05)]">
-                      <svg className="h-2.5 w-2.5 text-[rgba(255,255,255,.2)]" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M3 8l2 2 5-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                      </svg>
-                    </div>
-                    <span className="text-xs text-[rgba(255,255,255,.3)]">Multi-signature approvals</span>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <div className="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded bg-[rgba(255,255,255,.05)]">
-                      <svg className="h-2.5 w-2.5 text-[rgba(255,255,255,.2)]" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M3 8l2 2 5-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                      </svg>
-                    </div>
-                    <span className="text-xs text-[rgba(255,255,255,.3)]">Team access controls</span>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <div className="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded bg-[rgba(255,255,255,.05)]">
-                      <svg className="h-2.5 w-2.5 text-[rgba(255,255,255,.2)]" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M3 8l2 2 5-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                      </svg>
-                    </div>
-                    <span className="text-xs text-[rgba(255,255,255,.3)]">Comprehensive audit trails</span>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          </div>
-        </motion.div>
-
-        {/* Scroll Indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.5 }}
-          className="flex flex-col items-center justify-center gap-2"
-        >
-          <p className="text-xs text-[color:var(--mid)]">Scroll to discover features</p>
-          <motion.div
-            animate={scrollArrow.animate}
-            initial={scrollArrow.initial}
-            transition={scrollArrow.transition}
-          >
-            <ChevronDown className="h-5 w-5 text-[color:var(--custodi-gold)]" />
-          </motion.div>
-        </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Availability from "./Availability";
 import { Banknote, Wallet, ArrowRightLeft } from "lucide-react";
 import FloatingOrbs from "@/app/components/decorative/FloatingOrbs";
 import GhostlyWatermark from "@/app/components/decorative/GhostlyWatermark";
@@ -99,6 +100,10 @@ const UnifiedAccountsSection = () => {
                 <span className="text-xs text-[color:var(--mid)]">Real-time balance sync</span>
               </div>
             </div>
+            <Availability
+              soon="Bank, credit union, and brokerage linking"
+              className="mt-6 border-t border-[rgba(255,255,255,.14)] pt-5"
+            />
           </motion.div>
 
           {/* Crypto Accounts */}
@@ -141,6 +146,11 @@ const UnifiedAccountsSection = () => {
                 <span className="text-xs text-[color:var(--mid)]">Live price conversion</span>
               </div>
             </div>
+            <Availability
+              today="Self-custodied wallets and live price conversion"
+              soon="Exchange trading accounts and encrypted key storage"
+              className="mt-6 border-t border-[rgba(255,255,255,.14)] pt-5"
+            />
           </motion.div>
         </motion.div>
 
@@ -190,6 +200,11 @@ const UnifiedAccountsSection = () => {
               </p>
             </div>
           </div>
+          <Availability
+            today="Safety checks on every crypto transaction, and no third-party custody"
+            soon="Bank accounts alongside crypto, and one append-only ledger across both"
+            className="mt-6 border-t border-[rgba(255,255,255,.14)] pt-5"
+          />
         </motion.div>
       </div>
     </section>
