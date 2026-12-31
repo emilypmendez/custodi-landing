@@ -12,7 +12,7 @@ const SiteFooter = () => (
           <span className="text-[12px] font-light tracking-[0.18em] text-white"> | Your finances. Guarded.</span>
         </span>
       </div>
-      <p className="text-sm text-[#c4c4c4]">Every payment checked before it goes out.</p>
+      <p className="text-sm text-[#c4c4c4]">The app that checks before you send.</p>
       <div className="flex items-center gap-3">
         <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#c4c4c4]">Desktop app for</span>
         <PlatformBadges variant="icons" />

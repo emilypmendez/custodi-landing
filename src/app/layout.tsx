@@ -24,7 +24,7 @@ const dmMono = DM_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Custodi — Every payment checked before it goes out",
+  title: "Custodi — The app that checks before you send",
   description:
     "Custodi is a desktop app that stands guard over your money. Its on-device Safety Agent checks every payment before it goes out, and blocks the ones that look dangerous.",
 };
