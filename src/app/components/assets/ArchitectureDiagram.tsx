@@ -1,5 +1,7 @@
 "use client";
 
+import SectionHeading from "@/app/components/landing/SectionHeading";
+
 type Node = {
   title: string;
   subtitle: string;
@@ -37,23 +39,11 @@ export default function ArchitectureDiagram() {
   });
 
   return (
-    <section className="mx-auto w-[min(1120px,calc(100%-48px))] py-16">
-      <div className="rounded-2xl border border-[rgba(42,42,42,.85)] bg-[#14141466] p-4 sm:p-6">
-        {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 sm:gap-4 mb-4 sm:mb-6">
-          <div>
-            <span className="font-mono text-[11px] uppercase tracking-[0.20em] text-[color:var(--custodi-gold)]">
-              Architecture
-            </span>
-            <p className="mt-1 text-sm text-[rgba(244,244,244,.75)]">
-              Structured execution pipeline. No broadcast before non-RED verdict.
-            </p>
-          </div>
-          <span className="hidden sm:block font-mono text-[11px] tracking-[0.20em] text-[color:var(--mid)]">
-            v1.1
-          </span>
-        </div>
-
+    <div className="mx-auto w-[min(1120px,calc(100%-48px))]">
+      <SectionHeading eyebrow="Architecture" title="Structured execution pipeline.">
+        No broadcast before non-RED verdict.
+      </SectionHeading>
+      <div className="rounded-2xl border border-[rgba(255,255,255,.14)] bg-[#1a1a1a] p-4 sm:p-6">
         {/* SVG Diagram - scrollable on mobile */}
         <div className="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
           <svg
@@ -111,7 +101,7 @@ export default function ArchitectureDiagram() {
                     y={pos.y + 28}
                     textAnchor="middle"
                     fill="rgba(244,244,244,0.92)"
-                    fontSize="11"
+                    fontSize="13"
                     fontWeight="600"
                     fontFamily="ui-monospace, monospace"
                     letterSpacing="0.05em"
@@ -122,8 +112,8 @@ export default function ArchitectureDiagram() {
                     x={pos.x + boxW / 2}
                     y={pos.y + 48}
                     textAnchor="middle"
-                    fill="rgba(154,154,154,0.9)"
-                    fontSize="10"
+                    fill="#d0d0d0"
+                    fontSize="12"
                     fontFamily="ui-monospace, monospace"
                   >
                     {node.subtitle}
@@ -183,7 +173,7 @@ export default function ArchitectureDiagram() {
                     y={pos.y + 28}
                     textAnchor="middle"
                     fill={isBroadcast ? "rgba(201,168,76,1)" : "rgba(244,244,244,0.92)"}
-                    fontSize="11"
+                    fontSize="13"
                     fontWeight="600"
                     fontFamily="ui-monospace, monospace"
                     letterSpacing="0.05em"
@@ -194,8 +184,8 @@ export default function ArchitectureDiagram() {
                     x={pos.x + boxW / 2}
                     y={pos.y + 48}
                     textAnchor="middle"
-                    fill="rgba(154,154,154,0.9)"
-                    fontSize="10"
+                    fill="#d0d0d0"
+                    fontSize="12"
                     fontFamily="ui-monospace, monospace"
                   >
                     {node.subtitle}
@@ -226,26 +216,26 @@ export default function ArchitectureDiagram() {
 
         {/* Constraint text - moved outside SVG for proper wrapping */}
         <div className="mt-4 flex flex-wrap justify-center gap-x-2 gap-y-1 text-center">
-          <span className="font-mono text-[10px] sm:text-xs tracking-wide text-[rgba(154,154,154,0.8)]">
+          <span className="font-mono text-sm tracking-wide text-[#d0d0d0]">
             NO BROADCAST UNTIL:
           </span>
-          <span className="font-mono text-[10px] sm:text-xs tracking-wide text-[color:var(--custodi-gold)]">
+          <span className="font-mono text-sm tracking-wide text-[color:var(--custodi-gold)]">
             NON-RED VERDICT
           </span>
-          <span className="font-mono text-[10px] sm:text-xs text-[rgba(154,154,154,0.5)]">•</span>
-          <span className="font-mono text-[10px] sm:text-xs tracking-wide text-[color:var(--custodi-gold)]">
+          <span className="font-mono text-sm text-[rgba(154,154,154,0.5)]">•</span>
+          <span className="font-mono text-sm tracking-wide text-[color:var(--custodi-gold)]">
             WALLET PRE-APPROVAL
           </span>
-          <span className="font-mono text-[10px] sm:text-xs text-[rgba(154,154,154,0.5)]">•</span>
-          <span className="font-mono text-[10px] sm:text-xs tracking-wide text-[color:var(--custodi-gold)]">
+          <span className="font-mono text-sm text-[rgba(154,154,154,0.5)]">•</span>
+          <span className="font-mono text-sm tracking-wide text-[color:var(--custodi-gold)]">
             LEDGER RECORDED
           </span>
         </div>
 
-        <p className="mt-3 text-xs text-[color:var(--mid)] text-center mt-14">
+        <p className="mt-6 text-center text-sm text-[#d0d0d0]">
           Diagram is illustrative. Agent boundaries and execution gates are enforced by orchestration.
         </p>
       </div>
-    </section>
+    </div>
   );
 }

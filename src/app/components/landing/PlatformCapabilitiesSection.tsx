@@ -2,13 +2,14 @@
 
 import { motion } from "framer-motion";
 import Availability from "./Availability";
+import SectionHeading from "./SectionHeading";
 import { RefreshCw, Lock, WifiOff, LayoutDashboard, SlidersHorizontal, ClipboardList, type LucideIcon } from "lucide-react";
 
 const capabilities: {
   icon: LucideIcon;
   title: string;
   key: boolean;
-  description: string;
+  points: string[];
   today?: string;
   soon?: string;
 }[] = [
@@ -16,8 +17,10 @@ const capabilities: {
     icon: RefreshCw,
     title: "Multi-Account Synchronization",
     key: true,
-    description:
-      "Connect and sync balances, transactions, and history across all your banks, wallets, and financial services simultaneously. One live view, always current.",
+    points: [
+      "Sync balances, transactions, and history across all your banks, wallets, and financial services",
+      "One live view, always current",
+    ],
     today: "Crypto wallet balances and history",
     soon: "Banks, exchanges, and other financial services",
   },
@@ -25,8 +28,11 @@ const capabilities: {
     icon: Lock,
     title: "Desktop-Grade Secure Storage",
     key: true,
-    description:
-      "Credentials and keys are stored in an OS-level encrypted vault — isolated from the browser, inaccessible to other apps, and never written to unprotected disk.",
+    points: [
+      "Credentials and keys are stored in an OS-level encrypted vault",
+      "Isolated from the browser and inaccessible to other apps",
+      "Never written to unprotected disk",
+    ],
     today: "Your records stay in a local database on your device",
     soon: "The OS-level encrypted vault",
   },
@@ -34,8 +40,10 @@ const capabilities: {
     icon: WifiOff,
     title: "Offline-First Architecture",
     key: false,
-    description:
-      "Your financial data is cached locally and accessible without an internet connection. Sync only happens on your terms, over secure, verified channels.",
+    points: [
+      "Your financial data is cached locally and accessible without an internet connection",
+      "Sync only happens on your terms, over secure, verified channels",
+    ],
     today: "Transaction records saved on your device",
     soon: "Full offline access and sync controls",
   },
@@ -43,8 +51,10 @@ const capabilities: {
     icon: LayoutDashboard,
     title: "Unified Account Dashboard",
     key: false,
-    description:
-      "All accounts — checking, savings, crypto wallets, investment portfolios — aggregated into a single, searchable, organized interface built for power users.",
+    points: [
+      "Checking, savings, crypto wallets, and investment portfolios in a single interface",
+      "Searchable, organized, and built for power users",
+    ],
     today: "Crypto balances and activity in one view",
     soon: "Checking, savings, and investment accounts",
   },
@@ -52,16 +62,21 @@ const capabilities: {
     icon: SlidersHorizontal,
     title: "Granular Permission Controls",
     key: false,
-    description:
-      "Choose exactly what each connected account can do. Read-only, transfer-enabled, or execution-gated — you set the rules for every integration.",
+    points: [
+      "Choose exactly what each connected account can do",
+      "Read-only, transfer-enabled, or execution-gated",
+      "You set the rules for every integration",
+    ],
     soon: "Permission settings for each connected account",
   },
   {
     icon: ClipboardList,
     title: "Tamper-Evident Audit Log",
     key: false,
-    description:
-      "Every action — account link, sync, transfer, verdict — is written to a local append-only ledger. Nothing is overwritten. Everything is traceable.",
+    points: [
+      "Every account link, sync, transfer, and verdict is written to a local append-only ledger",
+      "Nothing is overwritten. Everything is traceable",
+    ],
     today: "Transaction history saved on your device",
     soon: "The append-only, tamper-evident ledger",
   },
@@ -69,26 +84,20 @@ const capabilities: {
 
 const PlatformCapabilitiesSection = () => {
   return (
-    <section id="features" className="border-t border-[color:var(--border)] py-24">
+    <section id="features" className="py-20">
       <div className="mx-auto w-[min(1120px,calc(100%-48px))]">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mb-16 text-center"
         >
-          <span className="mb-4 block font-mono text-[11px] uppercase tracking-[0.20em] text-[color:var(--custodi-gold)]">
-            PLATFORM CAPABILITIES
-          </span>
-          <h2 className="mb-4 text-3xl font-bold text-[color:var(--off-white)] sm:text-4xl">
-            Built for the desktop. Built for power.
-          </h2>
-          <p className="mx-auto max-w-2xl text-[color:var(--mid)]">
+          <SectionHeading eyebrow="Platform Capabilities" title="Built for the desktop. Built for power.">
             Features that are only possible because Custodi lives on your machine — not
             in a browser tab, not on a server.
-          </p>
+          </SectionHeading>
         </motion.div>
 
+        {/* Each card spans two shared rows (features, availability) so the dividers stay level */}
         <motion.div
           initial="hidden"
           whileInView="show"
@@ -96,31 +105,35 @@ const PlatformCapabilitiesSection = () => {
           variants={{ hidden: {}, show: { transition: { staggerChildren: 0.08 } } }}
           className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
         >
-          {capabilities.map(({ icon: Icon, title, key, description, today, soon }) => (
+          {capabilities.map(({ icon: Icon, title, key, points, today, soon }) => (
             <motion.div
               key={title}
               variants={{
                 hidden: { opacity: 0, y: 20 },
                 show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
               }}
-              className="flex flex-col rounded-xl border border-[color:var(--border)] bg-[#1e1e1ecc] p-6 transition-all hover:border-[rgba(201,168,76,.25)] hover:shadow-lg hover:shadow-[rgba(201,168,76,.04)]"
+              className="relative rounded-2xl border border-[rgba(255,255,255,.14)] bg-[#1a1a1a] p-6 sm:row-span-2 sm:grid sm:grid-rows-subgrid sm:gap-y-0 transition-all hover:border-[rgba(201,168,76,.25)] hover:shadow-lg hover:shadow-[rgba(201,168,76,.04)]"
             >
-              <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-[rgba(201,168,76,.10)]">
-                <Icon className="h-5 w-5 text-[color:var(--custodi-gold)]" />
-              </div>
-              <div className="mb-2 flex items-center gap-2">
-                <h3 className="text-base font-semibold text-[color:var(--off-white)]">{title}</h3>
+              <div>
+                <div aria-hidden="true" className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-[rgba(201,168,76,.12)]">
+                  <Icon className="h-7 w-7 text-[color:var(--custodi-gold)]" />
+                </div>
                 {key && (
-                  <span className="rounded border border-[rgba(201,168,76,.35)] bg-[rgba(201,168,76,.08)] px-1.5 py-0.5 font-mono text-[9px] tracking-widest text-[color:var(--custodi-gold)]">
+                  <span className="absolute right-4 top-4 rounded border border-[rgba(201,168,76,.45)] bg-[rgba(201,168,76,.10)] px-2 py-0.5 font-mono text-xs tracking-widest text-[color:var(--custodi-gold)]">
                     KEY
                   </span>
                 )}
+                <h3 className="mb-4 text-balance text-center text-xl font-semibold text-[color:var(--off-white)]">{title}</h3>
+                <ul className="mb-6 list-disc space-y-3 pl-5 text-base leading-snug text-[#e0e0e0] marker:text-[color:var(--custodi-gold)]">
+                  {points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
               </div>
-              <p className="mb-5 text-sm leading-relaxed text-[color:var(--mid)]">{description}</p>
               <Availability
                 today={today}
                 soon={soon}
-                className="mt-auto border-t border-[rgba(255,255,255,.14)] pt-4"
+                className="border-t border-[rgba(255,255,255,.14)] pt-5"
               />
             </motion.div>
           ))}

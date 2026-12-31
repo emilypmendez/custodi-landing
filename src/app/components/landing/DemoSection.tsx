@@ -1,23 +1,17 @@
 import SafetyScreenshots from "../assets/SafetyScreenshots";
+import SectionHeading from "./SectionHeading";
 
 const DemoSection = () => {
   return (
     <section className="py-20">
-        <div className="mx-auto w-[min(1120px,calc(100%-48px))]">
-            <div className="mb-16 text-center">
-            <span className="mb-4 block font-mono text-[11px] uppercase tracking-[0.20em] text-[color:var(--custodi-gold)]">
-                SAFETY IN ACTION
-            </span>
-            <h2 className="mb-4 text-3xl font-bold text-[color:var(--off-white)] sm:text-4xl">
-                Verdicts are clear.
-            </h2>
-            <p className="mx-auto max-w-2xl text-[color:var(--mid)]">
-                Structured reasoning. Behavioral and contextual signals. Fully traceable.
-            </p>
-            <br/>
-            <SafetyScreenshots />
-            </div>
+      <div className="mx-auto w-[min(1120px,calc(100%-48px))]">
+        <SectionHeading eyebrow="Safety in Action" title="Verdicts are clear.">
+          Structured reasoning. Behavioral and contextual signals. Fully traceable.
+        </SectionHeading>
+        <div className="text-center">
+          <SafetyScreenshots />
         </div>
+      </div>
     </section>
   );
 };

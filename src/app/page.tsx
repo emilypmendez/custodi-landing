@@ -21,14 +21,7 @@ import AnimatedDivider from "./components/decorative/AnimatedDivider";
 import FloatingOrbs from "./components/decorative/FloatingOrbs";
 import GhostlyWatermark from "./components/decorative/GhostlyWatermark";
 import PlatformBadges from "./components/landing/PlatformBadges";
-
-function SectionLabel({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="font-mono text-[11px] uppercase tracking-[0.20em] text-[color:var(--custodi-gold)]">
-      {children}
-    </span>
-  );
-}
+import SectionHeading from "./components/landing/SectionHeading";
 
 function Pill({
   children,
@@ -230,8 +223,8 @@ export default function Page() {
       {/* ********************* */}
 
       {/* ARCHITECTURE */}
-      <section id="architecture" className="py-16">
-        <div className="mb-8">
+      <section id="architecture" className="py-20">
+        <div className="mb-12">
           <AnimatedDivider variant="glow" />
         </div>
         <ArchitectureDiagram />
@@ -247,7 +240,7 @@ export default function Page() {
       <FAQSection />
 
       {/* CTA / VISION */}
-      <section className="relative overflow-hidden py-24">
+      <section className="relative overflow-hidden py-20">
         <div className="mb-12">
           <AnimatedDivider variant="shimmer" />
         </div>
@@ -258,15 +251,11 @@ export default function Page() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <SectionLabel>VISION</SectionLabel>
-            <h2 className="mb-4 mt-4 text-3xl font-bold text-[color:var(--off-white)] sm:text-4xl">
-              Building the security guard for every portfolio.
-            </h2>
-            <p className="mx-auto mb-8 max-w-2xl text-[color:var(--mid)]">
+            <SectionHeading eyebrow="Vision" title="Building the security guard for every portfolio." className="mb-8">
               Custodi is evolving into a managed financial environment with identity-backed recovery,
               policy-based execution, multi-sig business governance, and integrated fiat rails.
               Safety will remain mandatory.
-            </p>
+            </SectionHeading>
             <Link
               href="https://forms.gle/7oQbghFgYigpJPZW9"
               target="_blank"

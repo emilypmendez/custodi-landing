@@ -62,21 +62,21 @@ export default function SafetyScreenshots() {
   };
 
   return (
-    <div className="rounded-2xl border border-[color:var(--border)] bg-[#1e1e1ecc] p-5">
+    <div className="rounded-2xl border border-[rgba(255,255,255,.14)] bg-[#1a1a1a] p-5">
       {/* Phones stack: controls, illustration, reasons. Desktop puts the reasons back under the controls. */}
       <div className="grid gap-x-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:grid-rows-[auto_1fr]">
         {/* Left column - Toggle controls */}
         <div className="flex flex-col gap-4">
           <div>
-            <div className="font-mono text-[11px] tracking-[0.20em] text-[color:var(--mid)]">
+            <div className="font-mono text-sm tracking-[0.16em] text-[#d0d0d0]">
               SAFETY REVIEW UI
             </div>
             <h3 className="mt-2 text-xl font-semibold">{activeMeta?.title ?? "Safety verdicts"}</h3>
-            <p className="mt-1 text-sm text-[color:var(--mid)]">{activeMeta?.subtitle ?? "Green, amber, or red"}</p>
+            <p className="mt-1 text-base text-[#d0d0d0]">{activeMeta?.subtitle ?? "Green, amber, or red"}</p>
           </div>
 
           <div className="flex flex-col gap-2">
-            <p className="mb-1 text-sm text-[color:var(--custodi-gold)]">
+            <p className="mb-1 text-base text-[color:var(--custodi-gold)]">
               Select a verdict to see how the app responds.
             </p>
             {tabs.map((t) => {
@@ -88,15 +88,15 @@ export default function SafetyScreenshots() {
                     onClick={() => select(t.key)}
                     aria-expanded={selected}
                     aria-controls={`verdict-${t.key}-description`}
-                    className={`flex w-full items-center justify-between rounded-xl border px-4 py-3 text-sm transition-all ${
+                    className={`flex w-full items-center justify-between rounded-xl border px-4 py-3 text-base transition-all ${
                       selected
                         ? "border-[rgba(201,168,76,.45)] bg-[#14141466] text-[color:var(--off-white)]"
-                        : "border-[color:var(--border)] bg-[#14141433] text-[color:var(--mid)] hover:bg-[#14141466]"
+                        : "border-[rgba(255,255,255,.14)] bg-[#14141433] text-[#d0d0d0] hover:bg-[#14141466]"
                     }`}
                   >
                     <span>{t.title}</span>
                     <span
-                      className="rounded-full border px-2 py-0.5 font-mono text-[10px] tracking-[0.15em]"
+                      className="rounded-full border px-2 py-0.5 font-mono text-xs tracking-[0.12em]"
                       style={{
                         color: t.color,
                         borderColor: `color-mix(in srgb, ${t.color} 35%, transparent)`,
@@ -116,7 +116,7 @@ export default function SafetyScreenshots() {
                   >
                     <div className="overflow-hidden">
                       <p
-                        className="mt-2 rounded-xl border p-4 text-left text-sm leading-relaxed text-[color:var(--off-white)]"
+                        className="mt-2 rounded-xl border p-4 text-left text-base leading-relaxed text-[color:var(--off-white)]"
                         style={{
                           borderColor: `color-mix(in srgb, ${t.color} 35%, transparent)`,
                           background: `color-mix(in srgb, ${t.color} 8%, transparent)`,
@@ -133,7 +133,7 @@ export default function SafetyScreenshots() {
         </div>
 
         {/* Right column - App illustration */}
-        <div className="overflow-hidden rounded-2xl border border-[color:var(--border)] bg-[#14141466] mt-6 md:col-start-2 md:row-span-2 md:row-start-1 md:mt-0">
+        <div className="overflow-hidden rounded-2xl border border-[rgba(255,255,255,.14)] bg-[#14141466] mt-6 md:col-start-2 md:row-span-2 md:row-start-1 md:mt-0">
           {active ? (
             <SafetyReviewIllustration key={active} level={active} />
           ) : (
@@ -158,24 +158,24 @@ export default function SafetyScreenshots() {
           {viewedAll && (
             // Delayed so the verdict description finishes rolling open first
             <div
-              className="animate-pop-in mt-10 border-t border-[color:var(--border)] pt-7 text-left"
+              className="animate-pop-in mt-10 border-t border-[rgba(255,255,255,.14)] pt-7 text-left"
               style={{ animationDelay: "350ms" }}
             >
-              <div className="font-mono text-[11px] tracking-[0.20em] text-[color:var(--custodi-gold)]">
+              <div className="font-mono text-sm tracking-[0.16em] text-[color:var(--custodi-gold)]">
                 WHY IT MATTERS
               </div>
               <h4 className="mt-2 text-lg font-semibold leading-snug text-[color:var(--off-white)]">
                 The best time to catch a problem is before you send
               </h4>
-              <p className="mt-2 text-sm leading-relaxed text-[color:var(--mid)]">
+              <p className="mt-2 text-base leading-relaxed text-[#d0d0d0]">
                 Crypto payments usually can&apos;t be reversed. Custodi checks each one first, so you don&apos;t have
                 to spot every risk yourself.
               </p>
               <ul className="mt-4 flex flex-col gap-3">
                 {reasons.map((reason) => (
                   <li key={reason.title} className="border-l-2 pl-3" style={{ borderColor: reason.color }}>
-                    <div className="text-sm font-semibold text-[color:var(--off-white)]">{reason.title}</div>
-                    <p className="mt-0.5 text-sm leading-relaxed text-[color:var(--mid)]">{reason.text}</p>
+                    <div className="text-base font-semibold text-[color:var(--off-white)]">{reason.title}</div>
+                    <p className="mt-0.5 text-base leading-relaxed text-[#d0d0d0]">{reason.text}</p>
                   </li>
                 ))}
               </ul>

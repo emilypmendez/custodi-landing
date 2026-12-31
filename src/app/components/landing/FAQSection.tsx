@@ -4,6 +4,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/app/components/ui/accordion";
+import SectionHeading from "./SectionHeading";
 
 const faqs = [
   {
@@ -42,19 +43,11 @@ const faqs = [
 
 const FAQSection = () => {
   return (
-    <section id="faq" className="border-t border-[color:var(--border)] bg-[#1a1a1a] py-24">
+    <section id="faq" className="py-20">
       <div className="mx-auto w-[min(1120px,calc(100%-48px))]">
-        <div className="mb-16 text-center">
-          <span className="mb-4 block font-mono text-[11px] uppercase tracking-[0.20em] text-[color:var(--custodi-gold)]">
-            FAQ
-          </span>
-          <h2 className="mb-4 text-3xl font-bold text-[color:var(--off-white)] sm:text-4xl">
-            Common questions.
-          </h2>
-          <p className="mx-auto max-w-2xl text-[color:var(--mid)]">
+        <SectionHeading eyebrow="FAQ" title="Common questions.">
             Everything you need to know about Custodi.
-          </p>
-        </div>
+        </SectionHeading>
 
         <div className="mx-auto max-w-3xl">
           <Accordion type="single" collapsible className="space-y-3">
@@ -62,12 +55,12 @@ const FAQSection = () => {
               <AccordionItem
                 key={i}
                 value={`faq-${i}`}
-                className="rounded-xl border border-[color:var(--border)] bg-[#1e1e1e] px-6"
+                className="rounded-2xl border border-[rgba(255,255,255,.14)] bg-[#1a1a1a] px-6"
               >
-                <AccordionTrigger className="text-left text-[15px] font-semibold text-[color:var(--custodi-gold)] hover:no-underline">
+                <AccordionTrigger className="gap-4 text-left text-lg font-semibold text-[color:var(--custodi-gold)] hover:no-underline">
                   {faq.q}
                 </AccordionTrigger>
-                <AccordionContent className="text-[15px] leading-relaxed text-[rgba(244,244,244,.75)]">
+                <AccordionContent className="text-base leading-relaxed text-[#e0e0e0]">
                   {faq.a}
                 </AccordionContent>
               </AccordionItem>
