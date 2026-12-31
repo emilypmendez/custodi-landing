@@ -1,6 +1,8 @@
 import "./globals.css";
 import type { Metadata } from "next";
 import Script from "next/script";
+import SiteFooter from "@/app/components/site/SiteFooter";
+import SiteHeader from "@/app/components/site/SiteHeader";
 import { Cormorant_Garamond, Instrument_Sans, DM_Mono } from "next/font/google";
 
 const cormorant = Cormorant_Garamond({
@@ -22,16 +24,24 @@ const dmMono = DM_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Custodi — Where Safety Is Mandatory",
+  title: "Custodi — The app that checks before you send",
   description:
-    "Custodi is a security guard for individual and enterprise wealth management. Safety is mandatory and baked into every layer, privacy is preserved, and every transaction is evaluated before execution.",
+    "Custodi is a desktop app that stands guard over your money. Its on-device Safety Agent checks every payment before it goes out, and blocks the ones that look dangerous.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${instrument.variable} ${dmMono.variable}`}>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${cormorant.variable} ${instrument.variable} ${dmMono.variable}`}
+    >
       <body>
-        {children}
+        <div className="bg-custodi min-h-screen">
+          <SiteHeader />
+          {children}
+          <SiteFooter />
+        </div>
         {/* Google tag (gtag.js) */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=AW-18494661252"

@@ -6,6 +6,7 @@ import FloatingOrbs from "@/app/components/decorative/FloatingOrbs";
 import GhostlyWatermark from "@/app/components/decorative/GhostlyWatermark";
 import GradientAccent from "@/app/components/decorative/GradientAccent";
 import Availability from "./Availability";
+import SectionHeading from "./SectionHeading";
 
 const accountTypes = [
   {
@@ -68,18 +69,19 @@ const UnifiedAccountsSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="mb-12 text-center"
         >
-          <span className="mb-4 block font-mono text-sm uppercase tracking-[0.16em] text-[color:var(--custodi-gold)]">
-            Unified Dashboard
-          </span>
-          <h2 className="mb-6 text-3xl font-bold leading-tight text-[color:var(--off-white)] sm:text-4xl lg:text-5xl">
-            Fiat and crypto, <span className="text-[color:var(--custodi-gold)]">side by side.</span>
-          </h2>
-          <p className="mx-auto max-w-2xl text-balance text-lg leading-relaxed text-[#d0d0d0] sm:text-xl">
+          <SectionHeading
+            as="h1"
+            eyebrow="Unified Dashboard"
+            title={
+              <>
+                Fiat and crypto, <span className="text-[color:var(--custodi-gold)]">side by side.</span>
+              </>
+            }
+          >
             Bring your bank accounts, crypto wallets, and financial services into one dashboard, all under
             Custodi&apos;s guard.
-          </p>
+          </SectionHeading>
         </motion.div>
 
         {/* Two shared rows (features, availability) keep the dividers level across cards */}

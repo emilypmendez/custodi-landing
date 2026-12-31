@@ -3,25 +3,16 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
+import EarlyAccessSection from "@/app/components/landing/EarlyAccessSection";
 import StepsSection from "@/app/components/landing/StepsSection";
-import SecuritySection from "@/app/components/landing/SecuritySection";
-import SafetyAgentSection from "@/app/components/landing/SafetyAgentSection";
-import PlatformCapabilitiesSection from "@/app/components/landing/PlatformCapabilitiesSection";
-import FeaturesSection from "@/app/components/landing/FeaturesSection";
-import DemoSection from "@/app/components/landing/DemoSection";
-import PricingSection from "@/app/components/landing/PricingSection";
-import FAQSection from "@/app/components/landing/FAQSection";
 import heroMockup from "@/app/components/assets/media/screens/custodi-demo.png";
-import ArchitectureDiagram from "./components/assets/ArchitectureDiagram";
 import AppDescriptionSection from "./components/landing/AppDescriptionSection";
 import Availability from "./components/landing/Availability";
 import HighlightsVideoSection from "./components/landing/HighlightsVideoSection";
-import UnifiedAccountsSection from "./components/landing/UnifiedAccountsSection";
-import AnimatedDivider from "./components/decorative/AnimatedDivider";
 import FloatingOrbs from "./components/decorative/FloatingOrbs";
 import GhostlyWatermark from "./components/decorative/GhostlyWatermark";
 import PlatformBadges from "./components/landing/PlatformBadges";
-import SectionHeading from "./components/landing/SectionHeading";
+import { EARLY_ACCESS_URL } from "./lib/site";
 
 function Pill({
   children,
@@ -44,53 +35,7 @@ function Pill({
 
 export default function Page() {
   return (
-    <div className="bg-custodi min-h-screen">
-      {/* NAV */}
-      <header className="sticky top-0 z-50 border-b border-[rgba(42,42,42,.85)] bg-[#141414e6] backdrop-blur-md">
-        <div className="mx-auto flex w-[min(1120px,calc(100%-48px))] items-center justify-between gap-4 py-4">
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-3">
-            <svg className="h-[22px] w-[22px]" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M11 2L20 5.5V12C20 16.5 16 19.5 11 21V2Z" fill="rgba(201,168,76,0.25)"/>
-              <path d="M11 2L20 5.5V12C2 16.5 6 19.5 11 21C6 19.5 2 16.5 2 12V5.5L11 2Z" stroke="var(--custodi-gold)" strokeWidth="0.8" fill="none"/>
-              <path d="M11 2L20 5.5V12C20 16.5 16 19.5 11 21L11 2Z" stroke="var(--custodi-gold)" strokeWidth="0.6" fill="none"/>
-              <path d="M2.25 14 Q2 7.5 20 5.5" stroke="var(--custodi-gold)" strokeWidth="0.9" fill="none"/>
-            </svg>
-            <span className="font-serif text-[16px] font-bold tracking-[0.18em] text-[color:var(--custodi-white)]">
-              CUSTODI {" "}{" | "}{" "}
-              <span className="font-serif text-[12px] font-light tracking-[0.18em] text-white">
-              Your finances. Guarded.
-              </span>
-            </span>
-          </Link>
-
-          {/* Center Nav Links */}
-          <nav aria-label="Main navigation" className="hidden flex-wrap gap-1 text-sm text-[color:var(--mid)] md:flex">
-            <a className="rounded-lg px-3 py-2 transition-colors hover:bg-[#1e1e1e] hover:text-[color:var(--off-white)]" href="#features">
-              Features
-            </a>
-            <a className="rounded-lg px-3 py-2 transition-colors hover:bg-[#1e1e1e] hover:text-[color:var(--off-white)]" href="#architecture">
-              Architecture
-            </a>
-            <a className="rounded-lg px-3 py-2 transition-colors hover:bg-[#1e1e1e] hover:text-[color:var(--off-white)]" href="#pricing">
-              Pricing
-            </a>
-            <a className="rounded-lg px-3 py-2 transition-colors hover:bg-[#1e1e1e] hover:text-[color:var(--off-white)]" href="#faq">
-              FAQ
-            </a>
-          </nav>
-
-          {/* CTA Button */}
-          <Link
-            href="https://forms.gle/7oQbghFgYigpJPZW9"
-            target="_blank"
-            className="shrink-0 whitespace-nowrap rounded-lg border border-[color:var(--custodi-gold)] px-3 py-2 text-xs font-medium text-[color:var(--custodi-gold)] transition-colors hover:bg-[rgba(201,168,76,.10)] sm:px-4 sm:text-sm"
-          >
-            Request early access →
-          </Link>
-        </div>
-      </header>
-
+    <main>
       {/* HERO */}
       <section className="relative overflow-hidden">
         {/* Ambient glow */}
@@ -141,16 +86,16 @@ export default function Page() {
 
             <div className="flex flex-wrap gap-4">
               <Link
-                href="https://forms.gle/7oQbghFgYigpJPZW9"
+                href={EARLY_ACCESS_URL}
                 target="_blank"
                 className="inline-flex items-center justify-center rounded-lg bg-[color:var(--custodi-gold)] px-6 py-3 text-sm font-semibold text-[color:var(--custodi-dark)] transition-colors hover:bg-[#d4b85c]"
               >
-                Request Early Access →
+                Register for early access →
               </Link>
             </div>
 
-            <p className="mt-4 text-xs text-[color:var(--mid)]">
-              No spam. Just release updates and early access instructions.
+            <p className="mt-4 text-sm text-[#c4c4c4]">
+              Take a short survey, and we may contact you about early beta testing.
             </p>
           </motion.div>
 
@@ -199,112 +144,9 @@ export default function Page() {
 
       {/* HOW IT WORKS */}
       <StepsSection />
-
-      {/* UNIFIED ACCOUNTS */}
-      <UnifiedAccountsSection />
-
-      {/* SAFETY AGENT */}
-      <SafetyAgentSection />
-
-      {/* DEMO */}
-      <DemoSection />
-
-      {/* ********************* */}
-
-      {/* SECURITY */}
-      <SecuritySection />
-
-      {/* PLATFORM CAPABILITIES */}
-      <PlatformCapabilitiesSection />
-
-      {/* SAFETY IS STRUCTURAL */}
-      <FeaturesSection />
-
-      {/* ********************* */}
-
-      {/* ARCHITECTURE */}
-      <section id="architecture" className="py-20">
-        <div className="mb-12">
-          <AnimatedDivider variant="glow" />
-        </div>
-        <ArchitectureDiagram />
-      </section>
-
-      {/* PRICING */}
-      <PricingSection />
-
-      {/* FAQ */}
-      <div className="px-8">
-        <AnimatedDivider variant="gradient" />
-      </div>
-      <FAQSection />
-
-      {/* CTA / VISION */}
-      <section className="relative overflow-hidden py-20">
-        <div className="mb-12">
-          <AnimatedDivider variant="shimmer" />
-        </div>
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[rgba(201,168,76,.05)] to-transparent" />
-        <div className="relative mx-auto w-[min(1120px,calc(100%-48px))] text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <SectionHeading eyebrow="Vision" title="Building the security guard for every portfolio." className="mb-8">
-              Custodi is evolving into a managed financial environment with identity-backed recovery,
-              policy-based execution, multi-sig business governance, and integrated fiat rails.
-              Safety will remain mandatory.
-            </SectionHeading>
-            <Link
-              href="https://forms.gle/7oQbghFgYigpJPZW9"
-              target="_blank"
-              className="inline-flex items-center justify-center rounded-xl bg-[color:var(--custodi-gold)] px-6 py-3 text-sm font-semibold text-[color:var(--custodi-dark)] transition-colors hover:bg-[#d4b85c]"
-            >
-              Request Early Access →
-            </Link>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* FOOTER */}
-      <footer className="border-t border-[color:var(--border)] bg-[#111111] py-12">
-        <div className="mx-auto flex w-[min(1120px,calc(100%-48px))] flex-col items-center gap-4 text-center">
-          <div className="flex items-center gap-2">
-            <svg className="h-[22px] w-[22px]" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M11 2L20 5.5V12C20 16.5 16 19.5 11 21V2Z" fill="rgba(201,168,76,0.25)"/>
-              <path d="M11 2L20 5.5V12C2 16.5 6 19.5 11 21C6 19.5 2 16.5 2 12V5.5L11 2Z" stroke="var(--custodi-gold)" strokeWidth="0.8" fill="none"/>
-              <path d="M11 2L20 5.5V12C20 16.5 16 19.5 11 21L11 2Z" stroke="var(--custodi-gold)" strokeWidth="0.6" fill="none"/>
-              <path d="M2.25 14 Q2 7.5 20 5.5" stroke="var(--custodi-gold)" strokeWidth="0.9" fill="none"/>
-            </svg>
-            <span className="font-serif text-sm font-semibold tracking-wide text-[color:var(--off-white)]">
-              CUSTODI {" "}{" | "}{" "}
-              <span className="font-serif text-[12px] font-light tracking-[0.18em] text-white">
-              Your finances. Guarded.
-              </span>
-            </span>
-          </div>
-          <p className="text-xs text-[color:var(--mid)]">
-            Where safety is mandatory and baked into every layer.
-          </p>
-          <div className="flex items-center gap-3">
-            <span className="font-mono text-[10px] uppercase tracking-[0.20em] text-[color:var(--mid)]">Desktop app for</span>
-            <PlatformBadges variant="icons" />
-          </div>
-          <div className="flex items-center gap-6 text-xs text-[color:var(--mid)]">
-            <Link href="/privacy" className="transition-colors hover:text-[color:var(--custodi-gold)]">
-              Privacy Policy
-            </Link>
-            <span className="opacity-30">|</span>
-            <Link href="/terms" className="transition-colors hover:text-[color:var(--custodi-gold)]">
-              Terms &amp; Conditions
-            </Link>
-          </div>
-          <p className="text-xs text-[color:var(--mid)]">
-            © {new Date().getFullYear()} Custodi. All rights reserved.
-          </p>
-        </div>
-      </footer>
-    </div>
+      <EarlyAccessSection title="Help shape Custodi before it launches.">
+        We&apos;re looking for people to test Custodi early and tell us what works.
+      </EarlyAccessSection>
+    </main>
   );
 }

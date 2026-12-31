@@ -15,40 +15,9 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
   );
 }
 
-const ShieldLogo = () => (
-  <svg className="h-[22px] w-[22px]" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M11 2L20 5.5V12C20 16.5 16 19.5 11 21V2Z" fill="#c9a84c" />
-    <path d="M11 2L2 5.5V12C2 16.5 6 19.5 11 21C6 19.5 2 16.5 2 12V5.5L11 2Z" stroke="#c9a84c" strokeWidth="1.5" />
-    <path d="M11 2L20 5.5V12C20 16.5 16 19.5 11 21L11 2Z" stroke="#c9a84c" strokeWidth="1.5" />
-  </svg>
-);
-
 export default function PrivacyPage() {
   return (
-    <div className="bg-custodi min-h-screen">
-
-      {/* NAV */}
-      <header className="sticky top-0 z-50 border-b border-[rgba(42,42,42,.85)] bg-[#141414e6] backdrop-blur-md">
-        <div className="mx-auto flex w-[min(1120px,calc(100%-48px))] items-center justify-between gap-4 py-4">
-          <Link href="/" className="flex items-center gap-3">
-            <ShieldLogo />
-            <span className="font-serif text-[16px] font-bold tracking-[0.18em] text-[color:var(--off-white)]">
-              CUSTODI{" "}
-              <span className="font-serif text-[12px] font-light tracking-[0.18em] text-[color:var(--mid)]">
-                | Your finances. Guarded.
-              </span>
-            </span>
-          </Link>
-          <Link
-            href="https://forms.gle/7oQbghFgYigpJPZW9"
-            target="_blank"
-            className="shrink-0 whitespace-nowrap rounded-lg border border-[color:var(--custodi-gold)] px-3 py-2 text-xs font-medium text-[color:var(--custodi-gold)] transition-colors hover:bg-[rgba(201,168,76,.10)] sm:px-4 sm:text-sm"
-          >
-            Request early access →
-          </Link>
-        </div>
-      </header>
-
+    <>
       {/* HERO */}
       <section className="relative overflow-hidden border-b border-[color:var(--border)] py-20">
         <div className="pointer-events-none absolute -top-40 left-1/2 h-[500px] w-[700px] -translate-x-1/2 rounded-full bg-[rgba(201,168,76,.04)] blur-[120px]" />
@@ -313,10 +282,7 @@ export default function PrivacyPage() {
           </Link>
         </div>
       </main>
-
-      {/* FOOTER */}
-      <SiteFooter />
-    </div>
+    </>
   );
 }
 
@@ -386,38 +352,5 @@ function ExternalLink({ href, children }: { href: string; children: React.ReactN
     >
       {children}
     </a>
-  );
-}
-
-function SiteFooter() {
-  return (
-    <footer className="border-t border-[color:var(--border)] bg-[#111111] py-12">
-      <div className="mx-auto flex w-[min(1120px,calc(100%-48px))] flex-col items-center gap-4 text-center">
-        <div className="flex items-center gap-2">
-          <ShieldLogo />
-          <span className="font-serif text-sm font-semibold tracking-wide text-[color:var(--off-white)]">
-            CUSTODI{" "}
-            <span className="font-serif text-[12px] font-light tracking-[0.18em] text-[color:var(--mid)]">
-              | Your finances. Guarded.
-            </span>
-          </span>
-        </div>
-        <p className="text-xs text-[color:var(--mid)]">
-          Where safety is mandatory and baked into every layer.
-        </p>
-        <div className="flex items-center gap-6 text-xs text-[color:var(--mid)]">
-          <Link href="/privacy" className="transition-colors hover:text-[color:var(--custodi-gold)]">
-            Privacy Policy
-          </Link>
-          <span className="opacity-30">|</span>
-          <Link href="/terms" className="transition-colors hover:text-[color:var(--custodi-gold)]">
-            Terms &amp; Conditions
-          </Link>
-        </div>
-        <p className="text-xs text-[color:var(--mid)]">
-          © {new Date().getFullYear()} Custodi. All rights reserved.
-        </p>
-      </div>
-    </footer>
   );
 }
