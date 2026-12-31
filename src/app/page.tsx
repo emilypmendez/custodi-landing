@@ -144,7 +144,7 @@ export default function Page() {
                 <p className="mb-1 text-sm font-semibold text-[color:var(--off-white)]">Download. Connect. Control.</p>
                 <p className="text-xs leading-relaxed text-[color:var(--mid)]">
                   Install the Custodi desktop app, link your external financial accounts, and get a unified, encrypted view
-                  of your entire financial infrastructure — with zero data leaving your machine.
+                  of your entire financial infrastructure — with every safety check run on your machine.
                 </p>
                 <PlatformBadges className="mt-4 border-t border-[color:var(--border)] pt-3" />
               </div>

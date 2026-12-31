@@ -8,11 +8,11 @@ import {
 const faqs = [
   {
     q: "What is Custodi?",
-    a: "Custodi is a desktop application for individuals and businesses that connects your external financial accounts, displays all your financial details in one place, and stands guard over every transaction with military-grade encryption and mandatory safety checks — locally, on your machine. No data leaves your device.",
+    a: "Custodi is a desktop application for individuals and businesses that connects your external financial accounts, displays all your financial details in one place, and stands guard over every transaction with military-grade encryption and mandatory safety checks — locally, on your machine.",
   },
   {
     q: "Why is Custodi a desktop app and not a web app?",
-    a: "Security features like OS-level key vaults, offline-first data caching, and local AI evaluation are only possible in a native desktop environment. A browser tab cannot isolate credentials from other apps, cannot run AI evaluation without a server, and cannot guarantee zero data exfiltration. Custodi is a desktop application by design.",
+    a: "Security features like OS-level key vaults, offline-first data caching, and local AI evaluation are only possible in a native desktop environment. A browser tab cannot isolate credentials from other apps, cannot run AI evaluation without a server, and cannot keep safety checks on your own machine. Custodi is a desktop application by design.",
   },
   {
     q: "How does the Safety Agent work?",
@@ -32,7 +32,7 @@ const faqs = [
   },
   {
     q: "Does Custodi send any data to external servers?",
-    a: "No financial data ever leaves your machine. There are no telemetry calls, no remote logging, and no server-side storage of your account information. Safety evaluation runs entirely on-device. Network access only happens when you initiate a sync or broadcast a cleared transaction.",
+    a: "Safety checks run entirely on your device, the app has no telemetry, and Custodi does not store your financial data on its servers. Some features do need outside services: blockchain networks see your wallet address and transactions, Unlink processes private transfers, and Stripe handles billing. If you use Private AI, the documents you select and your questions are sent to a model on NEAR AI Cloud, after Custodi verifies that it is running in secure hardware. See our Privacy Policy for the full list.",
   },
   {
     q: "Which platforms does Custodi support?",
