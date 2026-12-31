@@ -11,7 +11,7 @@ import FeaturesSection from "@/app/components/landing/FeaturesSection";
 import DemoSection from "@/app/components/landing/DemoSection";
 import PricingSection from "@/app/components/landing/PricingSection";
 import FAQSection from "@/app/components/landing/FAQSection";
-import heroMockup from "@/app/components/assets/media/screens/custodi-unlink-demo.png";
+import heroMockup from "@/app/components/assets/media/screens/custodi-demo.png";
 import ArchitectureDiagram from "./components/assets/ArchitectureDiagram";
 import AppDescriptionSection from "./components/landing/AppDescriptionSection";
 import UnifiedAccountsSection from "./components/landing/UnifiedAccountsSection";
