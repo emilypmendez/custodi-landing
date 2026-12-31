@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import SectionHeading from "./SectionHeading";
 
 const verdicts = [
   {
@@ -12,8 +13,11 @@ const verdicts = [
     statusBg: "border-green-900/60 bg-[#0f2110]",
     statusText: "text-green-400",
     title: "Execution Cleared",
-    description:
-      "All five behavioral signals passed. The transaction proceeds immediately. Trust graph intact, no anomalies detected, AML screening clear.",
+    points: [
+      "All five behavioral signals passed",
+      "The transaction proceeds immediately",
+      "Trust graph intact, no anomalies detected, AML screening clear",
+    ],
     status: "CLEARED FOR BROADCAST",
   },
   {
@@ -25,8 +29,11 @@ const verdicts = [
     statusBg: "border-yellow-900/50 bg-[#1c1900]",
     statusText: "text-yellow-400",
     title: "Cooling Off Period",
-    description:
-      "One or more signals raised concern. The transaction is paused. You must reconfirm after a mandatory waiting period — protecting against pressure or impulsive decisions.",
+    points: [
+      "One or more signals raised concern, so the transaction is paused",
+      "You must reconfirm after a mandatory waiting period",
+      "Protects against pressure or impulsive decisions",
+    ],
     status: "PAUSED — RECONFIRM AFTER TIMER",
   },
   {
@@ -38,8 +45,11 @@ const verdicts = [
     statusBg: "border-red-900/60 bg-[#200f0f]",
     statusText: "text-red-400",
     title: "Execution Blocked",
-    description:
-      "A critical signal failed. The transaction is blocked with no override path. Social engineering, anomalous amounts, or AML flags triggered a hard stop.",
+    points: [
+      "A critical signal failed",
+      "The transaction is blocked with no override path",
+      "Social engineering, anomalous amounts, or AML flags triggered a hard stop",
+    ],
     status: "NO OVERRIDE EXISTS — HARD BLOCK",
   },
 ];
@@ -54,24 +64,17 @@ const signals = [
 
 const SafetyAgentSection = () => {
   return (
-    <section className="border-t border-[color:var(--border)] py-24">
+    <section className="py-20">
       <div className="mx-auto w-[min(1120px,calc(100%-48px))]">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mb-16 text-center"
         >
-          <span className="mb-4 block font-mono text-[11px] uppercase tracking-[0.20em] text-[color:var(--custodi-gold)]">
-            SAFETY AGENT
-          </span>
-          <h2 className="mb-4 text-3xl font-bold text-[color:var(--off-white)] sm:text-4xl">
-            Every transaction gets a verdict.
-          </h2>
-          <p className="mx-auto max-w-2xl text-[color:var(--mid)]">
+          <SectionHeading eyebrow="Safety Agent" title="Every transaction gets a verdict.">
             Your on-device AI Safety Agent evaluates five behavioral signals before any transaction
             can be broadcast. The verdict is deterministic — and some cannot be undone.
-          </p>
+          </SectionHeading>
         </motion.div>
 
         <motion.div
@@ -79,27 +82,31 @@ const SafetyAgentSection = () => {
           whileInView="show"
           viewport={{ once: true }}
           variants={{ hidden: {}, show: { transition: { staggerChildren: 0.1 } } }}
-          className="mb-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+          className="mb-6 grid gap-6 md:grid-cols-3"
         >
-          {verdicts.map(({ label, labelColor, dot, cardBorder, statusBg, statusText, title, description, status }) => (
+          {verdicts.map(({ label, labelColor, dot, cardBorder, statusBg, statusText, title, points, status }) => (
             <motion.div
               key={label}
               variants={{
                 hidden: { opacity: 0, y: 20 },
                 show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
               }}
-              className={`rounded-xl border p-6 ${cardBorder}`}
+              className={`flex flex-col rounded-2xl border p-6 ${cardBorder}`}
             >
-              <div className="mb-4 flex items-center gap-2">
+              <div className="mb-4 flex items-center justify-center gap-2">
                 <span className={`h-2.5 w-2.5 rounded-full ${dot}`} />
-                <span className={`font-mono text-[11px] font-semibold tracking-[0.18em] ${labelColor}`}>
+                <span className={`font-mono text-sm font-semibold tracking-[0.16em] ${labelColor}`}>
                   {label}
                 </span>
               </div>
-              <h3 className="mb-3 text-lg font-semibold text-[color:var(--off-white)]">{title}</h3>
-              <p className="mb-6 text-sm leading-relaxed text-[color:var(--mid)]">{description}</p>
-              <div className={`rounded-lg border px-4 py-2.5 ${statusBg}`}>
-                <span className={`font-mono text-[10px] tracking-[0.18em] ${statusText}`}>{status}</span>
+              <h3 className="mb-4 text-center text-xl font-semibold text-[color:var(--off-white)]">{title}</h3>
+              <ul className="mb-6 list-disc space-y-3 pl-5 text-base leading-snug text-[#e0e0e0] marker:text-[#8a8a8a]">
+                {points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+              <div className={`mt-auto rounded-lg border px-4 py-2.5 text-center ${statusBg}`}>
+                <span className={`font-mono text-xs tracking-[0.12em] ${statusText}`}>{status}</span>
               </div>
             </motion.div>
           ))}
@@ -110,14 +117,14 @@ const SafetyAgentSection = () => {
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="flex flex-wrap items-center gap-x-6 gap-y-2 rounded-xl border border-[color:var(--border)] bg-[#1e1e1ecc] px-6 py-4"
+          className="flex flex-wrap items-center gap-x-6 gap-y-2 rounded-2xl border border-[rgba(255,255,255,.14)] bg-[#1a1a1a] px-6 py-5"
         >
-          <span className="font-mono text-[10px] tracking-[0.18em] text-[color:var(--mid)]">
+          <span className="font-mono text-sm tracking-[0.12em] text-[color:var(--custodi-gold)]">
             SIGNALS EVALUATED:
           </span>
           {signals.map((signal) => (
-            <span key={signal} className="flex items-center gap-2 text-sm text-[color:var(--mid)]">
-              <span className="h-1 w-1 rounded-full bg-[color:var(--custodi-gold)]" />
+            <span key={signal} className="flex items-center gap-2 text-base text-[#e0e0e0]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[color:var(--custodi-gold)]" />
               {signal}
             </span>
           ))}
