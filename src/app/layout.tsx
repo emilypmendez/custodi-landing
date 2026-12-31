@@ -24,9 +24,9 @@ const dmMono = DM_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Custodi — Where Safety Is Mandatory",
+  title: "Custodi — Every payment checked before it goes out",
   description:
-    "Custodi is a security guard for individual and enterprise wealth management. Safety is mandatory and baked into every layer, privacy is preserved, and every transaction is evaluated before execution.",
+    "Custodi is a desktop app that stands guard over your money. Its on-device Safety Agent checks every payment before it goes out, and blocks the ones that look dangerous.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
