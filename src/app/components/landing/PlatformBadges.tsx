@@ -34,7 +34,7 @@ type Variant = "inline" | "icons";
 
 /**
  * Shows the supported desktop platforms.
- * - inline: "Available for" label + icon/name pairs (hero download box, StepsSection)
+ * - inline: "Available for" label + icon/name pairs (hero download box)
  * - icons:  icons only with accessible labels (footer)
  */
 const PlatformBadges = ({ variant = "inline", className = "" }: { variant?: Variant; className?: string }) => {
