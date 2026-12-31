@@ -63,16 +63,15 @@ const StepsSection = () => {
               key={step.number}
               className="flex flex-col rounded-2xl border border-[rgba(255,255,255,.14)] bg-[#1a1a1a] p-6 lg:p-8"
             >
-              <div className="mb-5 flex items-center justify-between">
-                <span className="font-mono text-3xl font-bold text-[color:var(--custodi-gold)]">{step.number}</span>
-                <div
-                  aria-hidden="true"
-                  className="flex h-11 w-11 items-center justify-center rounded-lg bg-[rgba(201,168,76,.12)] text-[color:var(--custodi-gold)]"
-                >
-                  <step.Icon className="h-6 w-6" />
-                </div>
+              <div
+                aria-hidden="true"
+                className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-[rgba(201,168,76,.12)] text-[color:var(--custodi-gold)]"
+              >
+                <step.Icon className="h-7 w-7" />
               </div>
-              <h3 className="mb-3 text-xl font-semibold text-[color:var(--off-white)] lg:text-2xl">{step.title}</h3>
+              <h3 className="mb-4 text-center text-xl font-semibold text-[color:var(--off-white)]">
+                <span className="text-[color:var(--custodi-gold)]">{step.number} -</span> {step.title}
+              </h3>
               <p className="text-base leading-relaxed text-[#d0d0d0] lg:text-lg">{step.description}</p>
               {step.platforms && <PlatformBadges className="mt-5" />}
               <Availability
