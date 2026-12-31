@@ -12,7 +12,7 @@ const DemoSection = () => {
                 Verdicts are clear.
             </h2>
             <p className="mx-auto max-w-2xl text-[color:var(--mid)]">
-                Every verdict includes structured reasoning from five behavioral signals. Fully traceable.
+                Structured reasoning. Behavioral and contextual signals. Fully traceable.
             </p>
             <br/>
             <SafetyScreenshots />

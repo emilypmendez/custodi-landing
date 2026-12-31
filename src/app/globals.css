@@ -167,3 +167,29 @@ h1, h2, h3, h4, h5, h6 {
 .animate-accordion-up {
   animation: accordion-up 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
+
+/* Pop-up entrance: scales up slightly past full size, then settles */
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.88);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(0) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-pop-in {
+  animation: pop-in 380ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pop-in {
+    animation: none;
+  }
+}
