@@ -30,7 +30,7 @@ const audiences = [
 
 const AppDescriptionSection = () => {
   return (
-    <section className="relative overflow-hidden border-t border-[color:var(--border)] pb-12 pt-20">
+    <section className="relative overflow-hidden pb-12 pt-20">
       <GridBackground opacity={0.02} />
       <FloatingOrbs count={2} intensity="light" />
       <GhostlyWatermark opacity={0.05} scale={0.8} position="top-right" />
@@ -44,15 +44,14 @@ const AppDescriptionSection = () => {
           className="mb-12 text-center"
         >
           <span className="mb-4 block font-mono text-sm uppercase tracking-[0.16em] text-[color:var(--custodi-gold)]">
-            What Custodi Is
+            About This App
           </span>
           <h2 className="mb-6 text-3xl font-bold leading-tight text-[color:var(--off-white)] sm:text-4xl lg:text-5xl">
-            Not a bank.{" "}
-            <span className="text-[color:var(--custodi-gold)]">A safety layer for your finances.</span>
+            <span className="text-[color:var(--custodi-gold)]">What is Custodi?</span><br/>
+            <span className="text-[color:var(--off-white)] text-2xl">Efficiency & Safety for Finance Management</span>
           </h2>
           <p className="mx-auto max-w-2xl text-lg leading-relaxed text-[#d0d0d0] sm:text-xl">
-            Custodi is a desktop app that checks every transaction before your money moves. We never hold your
-            funds. They stay in your own accounts and wallets.
+            Custodi will never hold your funds. They stay in your own accounts and wallets until you decide to move them from Custodi&apos;s console.
           </p>
         </motion.div>
 
