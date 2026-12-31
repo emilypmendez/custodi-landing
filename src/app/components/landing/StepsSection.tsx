@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Download, ShieldCheck, Wallet, type LucideIcon } from "lucide-react";
 import Availability from "./Availability";
 
@@ -94,20 +93,6 @@ const StepsSection = () => {
             </li>
           ))}
         </ol>
-
-        {/* Bottom CTA */}
-        <div className="mt-12 flex flex-col items-center gap-3">
-          <Link
-            href="https://forms.gle/7oQbghFgYigpJPZW9"
-            target="_blank"
-            className="inline-flex items-center justify-center rounded-lg bg-[color:var(--custodi-gold)] px-6 py-3 text-sm font-semibold text-[color:var(--custodi-dark)] transition-colors hover:bg-[#d4b85c]"
-          >
-            Request Early Access →
-          </Link>
-          <p className="text-sm text-[#c4c4c4]">
-            No spam. Just release updates and early access instructions.
-          </p>
-        </div>
       </div>
     </section>
   );

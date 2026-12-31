@@ -1,3 +1,5 @@
+"use client";
+
 import { motion } from "framer-motion";
 import { Shield, Lock, Cpu, Wallet, Eye, FileCheck } from "lucide-react";
 import FloatingOrbs from "@/app/components/decorative/FloatingOrbs";

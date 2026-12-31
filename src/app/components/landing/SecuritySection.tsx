@@ -70,7 +70,7 @@ const SecuritySection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <SectionHeading eyebrow="Security" title="Enterprise-grade security standards.">
+          <SectionHeading as="h1" eyebrow="Security" title="Enterprise-grade security standards.">
             Built on protocols trusted by financial institutions, governments, and security
             researchers. Your money is guarded at every layer.
           </SectionHeading>

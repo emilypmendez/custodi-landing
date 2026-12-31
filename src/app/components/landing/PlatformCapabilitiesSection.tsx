@@ -84,7 +84,7 @@ const capabilities: {
 
 const PlatformCapabilitiesSection = () => {
   return (
-    <section id="features" className="py-20">
+    <section id="capabilities" className="py-20">
       <div className="mx-auto w-[min(1120px,calc(100%-48px))]">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

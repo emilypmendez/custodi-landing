@@ -1,4 +1,5 @@
 import { Button } from "@/app/components/ui/button";
+import { EARLY_ACCESS_URL } from "@/app/lib/site";
 import SectionHeading from "./SectionHeading";
 
 // Mirrors custodi-app: prices in src/design/tokens.ts, features in
@@ -51,7 +52,7 @@ const PricingSection = () => {
   return (
     <section id="pricing" className="py-20">
       <div className="mx-auto w-[min(1120px,calc(100%-48px))]">
-        <SectionHeading eyebrow="Pricing" title="Transparent plans.">
+        <SectionHeading as="h1" eyebrow="Pricing" title="Transparent plans.">
             The Safety Agent remains mandatory across all tiers. Plans differ in transaction limits, support, and reporting.
             Choose the right fit for your needs — individual or business.
         </SectionHeading>
@@ -100,7 +101,7 @@ const PricingSection = () => {
                     : "border border-[rgba(255,255,255,.14)] bg-[#1e1e1e] text-[color:var(--off-white)] hover:bg-[#2a2a2a]"
                 }`}
               >
-                <a href="https://forms.gle/7oQbghFgYigpJPZW9" target="_blank">Request early access →</a>
+                <a href={EARLY_ACCESS_URL} target="_blank" rel="noopener noreferrer">Register for early access →</a>
               </Button>
             </div>
           ))}
