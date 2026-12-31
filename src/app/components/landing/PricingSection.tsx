@@ -26,7 +26,7 @@ const plans = [
       "Unlimited transactions",
       "Priority email support",
       "Advanced safety analytics",
-      "Behavioral learning enabled",
+      "Behavioral learning (coming soon)",
     ],
     highlighted: true,
   },
